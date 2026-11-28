@@ -78,6 +78,60 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
         Assert.Empty(await HistorialDeAsync(existente));
     }
 
+    private async Task<(int IdMetodoPago, int IdUsuario, string Nombre)> CrearMetodoAsync()
+    {
+        var responsable = Mundo.CrearUsuario("General");
+        var nombre = $"Pago {Guid.NewGuid():N}"[..28];
+        var creado = await S.Configuracion.CrearMetodoPagoAsync(
+            new CrearMetodoPagoRequest { Nombre = nombre }, responsable.IdUsuario);
+        return (creado.Data!.IdMetodoPago, responsable.IdUsuario, nombre);
+    }
+
+    [SqlFact]
+    [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
+    public async Task Editar_registraElNombreAnteriorYElNuevo()
+    {
+        var (idMetodoPago, idUsuario, nombre) = await CrearMetodoAsync();
+        var nombreNuevo = $"Nuevo {Guid.NewGuid():N}"[..28];
+
+        var resultado = await S.Configuracion.EditarMetodoPagoAsync(idMetodoPago, $"  {nombreNuevo} ", idUsuario);
+
+        Assert.True(resultado.Success, resultado.Message);
+        var fila = (await HistorialDeAsync(idMetodoPago)).Single(h => h.Accion == HistorialMetodoPagoAcciones.Modificado);
+        Assert.Equal(nombre, fila.NombreAnterior);
+        Assert.Equal(nombreNuevo, fila.NombreNuevo);
+        Assert.True(fila.ActivoAnterior);
+        Assert.True(fila.ActivoNuevo);
+        Assert.Equal(idUsuario, fila.IdUsuario);
+    }
+
+    [SqlFact]
+    [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
+    public async Task Editar_conNombreDeOtroMetodo_seRechazaSinHistorial()
+    {
+        var (idMetodoPago, idUsuario, _) = await CrearMetodoAsync();
+        var (_, _, nombreDeOtro) = await CrearMetodoAsync();
+
+        var resultado = await S.Configuracion.EditarMetodoPagoAsync(idMetodoPago, nombreDeOtro.ToUpper(), idUsuario);
+
+        Assert.False(resultado.Success);
+        Assert.Single(await HistorialDeAsync(idMetodoPago));
+    }
+
+    [SqlFact]
+    [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
+    public async Task Editar_sinCambiosOSoloMayusculas_noRegistraHistorial()
+    {
+        var (idMetodoPago, idUsuario, nombre) = await CrearMetodoAsync();
+
+        var igual = await S.Configuracion.EditarMetodoPagoAsync(idMetodoPago, nombre, idUsuario);
+        var soloMayusculas = await S.Configuracion.EditarMetodoPagoAsync(idMetodoPago, nombre.ToUpper(), idUsuario);
+
+        Assert.True(igual.Success);
+        Assert.False(soloMayusculas.Success);
+        Assert.Single(await HistorialDeAsync(idMetodoPago));
+    }
+
     [SqlFact]
     [Trait("HU", "CFG-007"), Trait("Escenario", "Consulta")]
     public async Task Consultar_filtraPorMetodoYPaginaDeDiezRegistros()

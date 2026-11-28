@@ -9,7 +9,7 @@ public interface IMetodosPagoRepository
 
     // Métodos nuevos para HU-CFG-007
     Task<List<MetodoPago>> ObtenerTodosAsync();
-    Task<bool> ExisteNombreAsync(string nombre);
+    Task<bool> ExisteNombreAsync(string nombre, int? excluirId = null);
     void Agregar(MetodoPago metodo);
     Task GuardarCambiosAsync();
 }

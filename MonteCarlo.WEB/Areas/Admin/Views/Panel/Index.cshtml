@@ -44,6 +44,14 @@
             </div>
             <div class="col-sm-6 col-xl-4">
                 <article class="card mc-dashboard-scorecard h-100"><div class="card-body">
+                    <span class="mc-dashboard-scorecard__icon mc-dashboard-scorecard__icon--info"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+                    <p class="mc-dashboard-scorecard__label">Mesas reservadas</p>
+                    <p class="mc-dashboard-scorecard__value">@Model.ResumenMesas.MesasReservadas</p>
+                    <p class="mc-dashboard-scorecard__help">Con una reserva próxima.</p>
+                </div></article>
+            </div>
+            <div class="col-sm-6 col-xl-4">
+                <article class="card mc-dashboard-scorecard h-100"><div class="card-body">
                     <span class="mc-dashboard-scorecard__icon mc-dashboard-scorecard__icon--warning"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <p class="mc-dashboard-scorecard__label">Mesas ocupadas</p>
                     <p class="mc-dashboard-scorecard__value">@Model.ResumenMesas.MesasOcupadas</p>

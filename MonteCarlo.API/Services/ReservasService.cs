@@ -249,7 +249,13 @@ public class ReservasService(
         if (resultado.RequiereManual)
             return Result<ReservaResponse>.Conflict("No hay mesa disponible para esa fecha y hora. Elige otro horario.");
 
-        var cliente = await clientesRepository.ObtenerPorTelefonoAsync(telefono);
+        // Se reutiliza el cliente solo si coinciden el telefono y el nombre completo; otro nombre es otra persona.
+        var cliente = await clientesRepository.ObtenerPorTelefonoYNombreAsync(telefono, request.Nombre, request.Apellido);
+
+        if (cliente is not null && !string.IsNullOrWhiteSpace(request.CorreoElectronico))
+        {
+            cliente.CorreoElectronico = request.CorreoElectronico.Trim();
+        }
 
         if (cliente is null)
         {

@@ -460,7 +460,7 @@
 
         if (modo === "editar") {
             body.innerHTML = `
-                ${mesa.tieneReservaActiva ? '<p class="mc-panel-aviso">Esta mesa tiene una reserva activa: no se puede deshabilitar ni eliminar hasta que finalice o se cancele.</p>' : ""}
+                ${mesa.tieneReservaActiva ? '<p class="mc-panel-aviso">Esta mesa tiene una reserva activa: no se puede deshabilitar hasta que finalice o se cancele.</p>' : ""}
                 <div class="d-flex align-items-center justify-content-between">
                     <span style="font-size:13px;color:#6B6862;">Capacidad</span>
                     <div class="mc-stepper">
@@ -472,12 +472,10 @@
                 <button type="button" class="mc-btn-mant" id="p-toggle-estado" ${mesa.tieneReservaActiva && mesa.estado !== "Deshabilitada" ? "disabled" : ""}>
                     ${mesa.estado === "Deshabilitada" ? "Habilitar mesa" : "Deshabilitar por mantenimiento"}
                 </button>
-                <button type="button" class="mc-btn-eliminar" id="p-eliminar" ${mesa.tieneReservaActiva ? "disabled" : ""}>Eliminar mesa</button>
             `;
             document.getElementById("p-dec-cap").onclick = () => cambiarCapacidad(mesa, -1);
             document.getElementById("p-inc-cap").onclick = () => cambiarCapacidad(mesa, 1);
             document.getElementById("p-toggle-estado").onclick = () => toggleEstado(mesa);
-            document.getElementById("p-eliminar").onclick = () => eliminarMesa(mesa);
         } else {
             renderizarPanelAtender(mesa, body);
         }
@@ -614,13 +612,6 @@
         const r = await llamar(`/admin/mesas/${mesa.idMesa}/estado`, "PUT", { estado: nuevo });
         if (!r.success) toast(r.message);
         await cargarMesas(); abrirPanel();
-    }
-
-    async function eliminarMesa(mesa) {
-        const r = await llamar(`/admin/mesas/${mesa.idMesa}`, "DELETE");
-        if (!r.success) toast(r.message);
-        cerrarPanel(false);
-        await cargarMesas();
     }
 
     async function sentarCliente(idMesa, personas) {

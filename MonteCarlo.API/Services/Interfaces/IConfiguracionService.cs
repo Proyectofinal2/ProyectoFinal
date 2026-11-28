@@ -36,4 +36,5 @@ public interface IConfiguracionService
     Task<Result<List<MetodoPagoAdminResponse>>> ObtenerMetodosPagoAdminAsync();
     Task<Result<MetodoPagoAdminResponse>> CrearMetodoPagoAsync(CrearMetodoPagoRequest request, int idUsuario);
     Task<Result> CambiarEstadoMetodoPagoAsync(int id, bool activo, int idUsuario);
+    Task<Result> EditarMetodoPagoAsync(int id, string nombre, int idUsuario);
 }

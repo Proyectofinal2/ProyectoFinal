@@ -103,6 +103,9 @@ public class ResumenMesasResponse
     /// <summary>Mesas habilitadas sin una ocupacion en curso.</summary>
     public int MesasDisponibles { get; set; }
 
+    /// Mesas habilitadas libres con una reserva proxima.
+    public int MesasReservadas { get; set; }
+
     /// <summary>Mesas habilitadas con una ocupacion en curso.</summary>
     public int MesasOcupadas { get; set; }
 

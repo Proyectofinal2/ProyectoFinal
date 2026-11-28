@@ -79,16 +79,6 @@ public class CategoriasProductoController(ICatalogoApiService catalogoApiService
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>Elimina la categoria solo si no tiene productos (la API lo valida); su historial se conserva.</summary>
-    [HttpPost("{id:int}/eliminar")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Eliminar(int id)
-    {
-        var (success, message) = await catalogoApiService.EliminarCategoriaAsync(id);
-        TempData[success ? Alerta.Exito : Alerta.Error] = message;
-        return RedirectToAction(nameof(Index));
-    }
-
     /// <summary>Habilita la categoria y todos sus productos.</summary>
     [HttpPost("{id:int}/habilitar")]
     [ValidateAntiForgeryToken]

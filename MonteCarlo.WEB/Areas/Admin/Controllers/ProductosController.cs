@@ -121,16 +121,6 @@ public class ProductosController(ICatalogoApiService catalogoApiService) : Contr
         return VolverAlListado();
     }
 
-    /// <summary>Elimina el producto solo si no tiene ventas (la API lo valida); su historial se conserva.</summary>
-    [HttpPost("{id:int}/eliminar")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Eliminar(int id)
-    {
-        var (success, message) = await catalogoApiService.EliminarProductoAsync(id);
-        TempData[success ? Alerta.Exito : Alerta.Error] = message;
-        return VolverAlListado();
-    }
-
     /// <param name="habilitarCategoria">true cuando el administrador confirmo, en el dialogo, habilitar tambien la categoria.</param>
     [HttpPost("{id:int}/habilitar")]
     [ValidateAntiForgeryToken]

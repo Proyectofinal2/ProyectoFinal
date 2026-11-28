@@ -247,9 +247,35 @@ public class ConfiguracionService(
 
         var activoAnterior = metodo.Activo;
         metodo.Activo = activo;
-        historialMetodoPagoRepository.Agregar(CrearHistorialModificado(metodo, idUsuario, activoAnterior));
+        historialMetodoPagoRepository.Agregar(CrearHistorialModificado(metodo, idUsuario, metodo.Nombre, activoAnterior));
         await metodosPagoRepository.GuardarCambiosAsync();
         return Result.Ok(activo ? "Método habilitado." : "Método deshabilitado.");
+    }
+
+    public async Task<Result> EditarMetodoPagoAsync(int id, string nombre, int idUsuario)
+    {
+        var nuevoNombre = (nombre ?? string.Empty).Trim();
+        if (nuevoNombre.Length == 0) return Result.BadRequest("El nombre es obligatorio.");
+        if (nuevoNombre.Length > 30) return Result.BadRequest("El nombre no puede superar los 30 caracteres.");
+
+        var metodo = await metodosPagoRepository.ObtenerPorIdAsync(id);
+        if (metodo is null) return Result.BadRequest("Método de pago no encontrado.");
+
+        if (metodo.Nombre == nuevoNombre)
+            return Result.Ok("No hay cambios que guardar.");
+
+        // La base compara sin distinguir mayusculas, asi que el historial no admite ese cambio.
+        if (string.Equals(metodo.Nombre, nuevoNombre, StringComparison.OrdinalIgnoreCase))
+            return Result.BadRequest("El nuevo nombre debe cambiar algo más que las mayúsculas.");
+
+        if (await metodosPagoRepository.ExisteNombreAsync(nuevoNombre, id))
+            return Result.BadRequest("Ya existe un método de pago con ese nombre.");
+
+        var nombreAnterior = metodo.Nombre;
+        metodo.Nombre = nuevoNombre;
+        historialMetodoPagoRepository.Agregar(CrearHistorialModificado(metodo, idUsuario, nombreAnterior, metodo.Activo));
+        await metodosPagoRepository.GuardarCambiosAsync();
+        return Result.Ok("Método de pago actualizado.");
     }
 
     private static HistorialMetodoPago CrearHistorialCreado(MetodoPago metodo, int idUsuario) => new()
@@ -263,12 +289,12 @@ public class ConfiguracionService(
     };
 
     private static HistorialMetodoPago CrearHistorialModificado(
-        MetodoPago metodo, int idUsuario, bool activoAnterior) => new()
+        MetodoPago metodo, int idUsuario, string nombreAnterior, bool activoAnterior) => new()
     {
         IdOperacion = Guid.NewGuid(),
         IdMetodoPago = metodo.IdMetodoPago,
         Accion = HistorialMetodoPagoAcciones.Modificado,
-        NombreAnterior = metodo.Nombre,
+        NombreAnterior = nombreAnterior,
         NombreNuevo = metodo.Nombre,
         ActivoAnterior = activoAnterior,
         ActivoNuevo = metodo.Activo,

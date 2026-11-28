@@ -28,6 +28,15 @@ public class MetodosPagoController(IConfiguracionApiService configuracionApiServ
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost("editar")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Editar(int id, string nombre)
+    {
+        var (success, message) = await configuracionApiService.EditarMetodoPagoAsync(id, nombre);
+        TempData[success ? "Alerta.Exito" : "Alerta.Error"] = message;
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpPost("cambiar-estado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CambiarEstado(int id, bool activo)

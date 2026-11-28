@@ -1,14 +1,14 @@
-@*
-    HU-RES-005 — Consultar y cancelar una reserva con su código único.
+ï»¿@*
+    HU-RES-005 â€” Consultar y cancelar una reserva con su cÃ³digo Ãºnico.
 
-    Escenario 1  código válido de una reserva Pendiente o Confirmada:
-                 se muestra el detalle y el botón "Cancelar reserva".
-    Escenario 2  código inexistente: mensaje bajo el campo.
+    Escenario 1  cÃ³digo vÃ¡lido de una reserva Pendiente o Confirmada:
+                 se muestra el detalle y el botÃ³n "Cancelar reserva".
+    Escenario 2  cÃ³digo inexistente: mensaje bajo el campo.
     Escenario 3  reserva Cancelada, Finalizada o No Show: solo lectura.
 
-    HU-RES-004 — Consulta de reserva por código:
+    HU-RES-004 â€” Consulta de reserva por cÃ³digo:
     Escenario 1  consulta exitosa.
-    Escenario 2  código no encontrado.
+    Escenario 2  cÃ³digo no encontrado.
     Escenario 3  consulta de reserva cancelada o finalizada.
 *@
 @using MonteCarlo.WEB.Models.Reservas
@@ -17,14 +17,14 @@
 
 @{
     ViewData["Title"] = "Mi reserva";
-    ViewData["Description"] = "Consulta o cancela tu reserva en Monte Carlo con el código único.";
+    ViewData["Description"] = "Consulta o cancela tu reserva en Monte Carlo con el cÃ³digo Ãºnico.";
     var cultura = new System.Globalization.CultureInfo("es-CR");
 }
 
 <section class="container py-5" style="max-width: 640px;">
     <span class="mc-eyebrow">Mi reserva</span>
     <h1 class="mb-2">Consulta o cancela tu reserva</h1>
-    <p class="text-muted mb-4">Ingresa el código único que recibiste al reservar.</p>
+    <p class="text-muted mb-4">Ingresa el cÃ³digo Ãºnico que recibiste al reservar.</p>
 
     <form asp-action="Consultar" method="get" class="card mb-4" novalidate>
         <div class="card-body">
@@ -44,7 +44,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                        <div class="text-muted small">Código</div>
+                        <div class="text-muted small">CÃ³digo</div>
                         <div class="fs-5 fw-semibold">@reserva.CodigoReserva</div>
                     </div>
                     <partial name="_BadgeEstado" model="BadgeEstadoViewModel.Reserva(reserva.Estado)" />
@@ -86,7 +86,7 @@
             else
             {
                 <div class="card-footer text-muted small d-flex justify-content-between align-items-center">
-                    <span>Esta reserva está en estado "<strong>@reserva.Estado</strong>" y ya no puede cancelarse.</span>
+                    <span>Esta reserva estÃ¡ en estado "<strong>@reserva.Estado</strong>" y ya no puede cancelarse.</span>
                     <a asp-action="Create" class="btn btn-sm btn-outline-secondary">Hacer otra reserva</a>
                 </div>
             }
@@ -103,15 +103,15 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                         </div>
                         <div class="modal-body">
-                            ¿Seguro que deseas cancelar la reserva <strong>@reserva.CodigoReserva</strong>?
-                            La mesa se liberará y esta acción no se puede deshacer.
+                            Â¿Seguro que deseas cancelar la reserva <strong>@reserva.CodigoReserva</strong>?
+                            La mesa se liberarÃ¡ y esta acciÃ³n no se puede deshacer.
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Volver</button>
                             <form asp-action="Cancelar" method="post">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="codigo" value="@reserva.CodigoReserva" />
-                                <button type="submit" class="btn btn-danger">Sí, cancelar</button>
+                                <button type="submit" class="btn btn-danger">SÃ­, cancelar</button>
                             </form>
                         </div>
                     </div>

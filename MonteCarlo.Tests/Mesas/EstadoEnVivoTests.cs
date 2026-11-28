@@ -36,6 +36,23 @@ public class EstadoEnVivoTests(SqlServerFixture fixture) : PruebaSql(fixture)
 
 
     [SqlFact]
+    [Trait("HU", "CON-002"), Trait("Regla", "resumen")]
+    public async Task Resumen_mesaConReservaProxima_cuentaComoReservadaYNoComoDisponible()
+    {
+        var antes = (await S.Mesas.ObtenerResumenAsync()).Data!;
+        var mesa = Mundo.CrearMesa();
+        var inicio = DateTime.Now.AddMinutes(10);
+        Mundo.CrearReserva([mesa], fecha: DateOnly.FromDateTime(inicio), hora: TimeOnly.FromDateTime(inicio), atendida: false);
+
+        var despues = (await S.Mesas.ObtenerResumenAsync()).Data!;
+
+        Assert.True((await VivaAsync(mesa.IdMesa)).EsProxima);
+        Assert.Equal(antes.MesasReservadas + 1, despues.MesasReservadas);
+        Assert.Equal(antes.MesasDisponibles, despues.MesasDisponibles);
+        Assert.Equal(antes.MesasHabilitadas + 1, despues.MesasHabilitadas);
+    }
+
+    [SqlFact]
     [Trait("HU", "CON-002"), Trait("Escenario", "7")]
     public async Task Mesa_ocupadaSinPedido_noTieneCuentaYContabilizaMinutosDesdeLaLlegada()
     {

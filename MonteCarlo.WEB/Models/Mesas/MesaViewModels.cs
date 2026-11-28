@@ -58,6 +58,7 @@ public class ResumenMesasApiResponse
 {
     public int MesasHabilitadas { get; set; }
     public int MesasDisponibles { get; set; }
+    public int MesasReservadas { get; set; }
     public int MesasOcupadas { get; set; }
     public int CuentasAbiertas { get; set; }
     public decimal ConsumoEnCurso { get; set; }
