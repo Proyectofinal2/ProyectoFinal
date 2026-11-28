@@ -57,6 +57,15 @@ public class ConfiguracionController(IConfiguracionService configuracionService)
             : ApiResponse.ErrorResponse(result.Message));
     }
 
+    [HttpPut("metodos-pago/{id:int}")]
+    public async Task<IActionResult> EditarMetodoPago(int id, [FromBody] EditarMetodoPagoRequest request)
+    {
+        var result = await configuracionService.EditarMetodoPagoAsync(id, request.Nombre, IdUsuarioAutenticado);
+        return StatusCode(result.StatusCode, result.Success
+            ? ApiResponse.SuccessResponse(result.Message)
+            : ApiResponse.ErrorResponse(result.Message));
+    }
+
     [HttpPut("metodos-pago/{id:int}/estado")]
     public async Task<IActionResult> CambiarEstadoMetodoPago(int id, [FromBody] CambiarEstadoMetodoPagoRequest request)
     {

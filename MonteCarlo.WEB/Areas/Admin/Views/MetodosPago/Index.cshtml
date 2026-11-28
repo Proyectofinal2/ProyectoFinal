@@ -60,6 +60,10 @@
                                 }
                             </td>
                             <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-secondary me-1"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarMetodo"
+                                        data-id="@m.IdMetodoPago" data-nombre="@m.Nombre"
+                                        aria-label="Editar @m.Nombre">Editar</button>
                                 <form asp-action="CambiarEstado" method="post" class="d-inline">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@m.IdMetodoPago" />
@@ -85,3 +89,34 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="modalEditarMetodo" tabindex="-1" aria-labelledby="modalEditarMetodoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-action="Editar" method="post" class="modal-content">
+            @Html.AntiForgeryToken()
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEditarMetodoTitulo">Editar método de pago</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="id" id="editarMetodoId" />
+                <label class="form-label" for="editarMetodoNombre">Nombre</label>
+                <input name="nombre" id="editarMetodoNombre" class="form-control" required maxlength="30" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Volver</button>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('modalEditarMetodo').addEventListener('show.bs.modal', function (event) {
+            var origen = event.relatedTarget;
+            document.getElementById('editarMetodoId').value = origen.getAttribute('data-id');
+            document.getElementById('editarMetodoNombre').value = origen.getAttribute('data-nombre');
+        });
+    </script>
+}

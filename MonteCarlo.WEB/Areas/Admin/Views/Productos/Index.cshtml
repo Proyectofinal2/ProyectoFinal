@@ -3,7 +3,7 @@
 
     Escenario 1  "+ Nuevo producto" abre el panel lateral; al guardar queda disponible y se confirma
     Escenario 2  "Editar" abre el mismo panel; cambiar el precio no altera las ventas ya registradas
-    Escenario 3  "Deshabilitar" (con confirmacion) lo retira del selector de consumo; solo se elimina si no tiene ventas
+    Escenario 3  "Deshabilitar" (con confirmacion) lo retira del selector de consumo; los productos no se eliminan
 
     Los productos se agrupan por categoria, en el orden del menu. Una categoria deshabilitada se ve
     apagada (rayado gris); habilitar uno de sus productos pide confirmar que tambien se habilita la categoria.
@@ -201,22 +201,6 @@ else
                                                         data-mc-confirm-variant="primary"
                                                         aria-label="Habilitar @producto.Nombre">
                                                     <i class="bi bi-check-circle" aria-hidden="true"></i><span class="visually-hidden">Habilitar</span>
-                                                </button>
-                                            }
-
-                                            @if (producto.Eliminable)
-                                            {
-                                                @* Solo si el producto no tiene ventas asociadas (la API tambien lo exige). *@
-                                                <button type="button" class="mc-icon-btn mc-icon-btn--danger"
-                                                        data-bs-toggle="tooltip" data-bs-title="@($"Eliminar «{producto.Nombre}»: no tiene ventas")"
-                                                        data-mc-confirm
-                                                        data-mc-confirm-title="@($"Eliminar «{producto.Nombre}»")"
-                                                        data-mc-confirm-body="Este producto no tiene ventas registradas. Se eliminará de forma definitiva y dejará de aparecer en el menú y en el selector de consumo. Su historial de cambios se conserva. ¿Estás seguro?"
-                                                        data-mc-confirm-action="@Url.Action("Eliminar", new { id = producto.IdProducto })"
-                                                        data-mc-confirm-label="Eliminar producto"
-                                                        data-mc-confirm-variant="danger"
-                                                        aria-label="Eliminar @producto.Nombre">
-                                                    <i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Eliminar</span>
                                                 </button>
                                             }
                                         </div>

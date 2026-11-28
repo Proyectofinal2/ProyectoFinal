@@ -27,6 +27,4 @@ public interface IMesasApiService
     Task<(bool Success, string Message, MesaApiResponse? Data)> ActualizarEstadoAsync(int idMesa, string estado);
 
     Task<(bool Success, string Message, MesaApiResponse? Data)> ActualizarPosicionAsync(int idMesa, int posX, int posY);
-
-    Task<(bool Success, string Message)> EliminarMesaAsync(int idMesa);
 }

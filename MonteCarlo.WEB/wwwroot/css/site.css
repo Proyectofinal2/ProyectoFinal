@@ -2432,12 +2432,6 @@ a.mc-pager__btn:hover {
   font-size: 16px;
 }
 
-.mc-linea.is-anulada .mc-linea__nombre,
-.mc-linea.is-anulada .mc-linea__subtotal {
-  color: var(--mc-ink-subtle);
-  text-decoration: line-through;
-}
-
 .mc-confirmar {
   display: grid;
   gap: var(--mc-space-2);
@@ -3104,11 +3098,9 @@ a.mc-pager__btn:hover {
 .mc-stepper span { min-width: 16px; text-align: center; font-size: 14px; font-weight: 600; }
 
 .mc-panel-aviso { background: #FBF3E6; border: 1px solid #E8D4AE; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #8A6D1F; margin: 0; }
-.mc-btn-mant, .mc-btn-eliminar, .mc-btn-sentar { width: 100%; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.mc-btn-mant, .mc-btn-sentar { width: 100%; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .mc-btn-mant { border: 1px solid var(--mc-border); background: var(--mc-surface); color: var(--mc-ink); margin: 10px 0;}
 .mc-btn-mant:disabled { background: #F0EEE8; color: #ADA99F; cursor: not-allowed; }
-.mc-btn-eliminar { border: 1px solid #E6B4A4; background: #FBEAE4; color: #B8441F; }
-.mc-btn-eliminar:disabled { border-color: var(--mc-border); background: #F0EEE8; color: #ADA99F; cursor: not-allowed; }
 .mc-btn-sentar { border: none; background: var(--mc-ink); color: var(--mc-elevated); font-weight: 700; margin: 10px 0px; }
 
 .mc-leyenda { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--mc-ink-subtle); padding: 12px 28px 16px; background: var(--mc-elevated); border-top: 1px solid var(--mc-border); }

@@ -12,7 +12,9 @@
 
     // Lista unica por producto (lo que se cobra). El detalle por pedido queda como historial de solo lectura.
     var productos = c.ProductosActivos();
-    var hayHistorial = c.Pedidos.Count > 1 || c.Pedidos.Any(p => p.Lineas.Any(l => l.Anulado));
+    // Lo que se quito de la cuenta no se muestra: ni sus lineas ni los pedidos que quedaron sin ninguna.
+    var pedidosActivos = c.Pedidos.Where(p => p.Lineas.Any(l => !l.Anulado)).ToList();
+    var hayHistorial = pedidosActivos.Count > 1;
 }
 <div class="mc-cuenta"
      data-mc-cuenta
@@ -100,7 +102,7 @@
         {
             <details class="mc-cuenta__historial">
                 <summary>Ver por pedido</summary>
-                @foreach (var pedido in c.Pedidos)
+                @foreach (var pedido in pedidosActivos)
                 {
                     <section class="mc-pedido" aria-label="Pedido @pedido.Numero">
                         <header class="mc-pedido__cabecera">
@@ -108,18 +110,12 @@
                             <span class="mc-pedido__subtotal">Subtotal: @CuentaViewModel.Dinero(pedido.Subtotal)</span>
                         </header>
                         <ul class="mc-pedido__lineas">
-                            @foreach (var linea in pedido.Lineas)
+                            @foreach (var linea in pedido.Lineas.Where(l => !l.Anulado))
                             {
-                                <li class="mc-linea @(linea.Anulado ? "is-anulada" : "")">
+                                <li class="mc-linea">
                                     <div class="mc-linea__texto">
                                         <span class="mc-linea__nombre">@linea.Producto</span>
-                                        <span class="mc-linea__detalle">
-                                            @linea.Cantidad × @CuentaViewModel.Dinero(linea.PrecioUnitario)
-                                            @if (linea.Anulado)
-                                            {
-                                                <text> · quitado</text>
-                                            }
-                                        </span>
+                                        <span class="mc-linea__detalle">@linea.Cantidad × @CuentaViewModel.Dinero(linea.PrecioUnitario)</span>
                                     </div>
                                     <span class="mc-linea__subtotal">@CuentaViewModel.Dinero(linea.Subtotal)</span>
                                 </li>

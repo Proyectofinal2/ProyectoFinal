@@ -163,6 +163,16 @@ public class ConfiguracionApiService(HttpClient httpClient, ILogger<Configuracio
         return (resultado.Success, resultado.Message);
     }
 
+    public async Task<(bool Success, string Message)> EditarMetodoPagoAsync(int id, string nombre)
+    {
+        var resultado = await EjecutarAsync<object>(
+            () => httpClient.PutAsJsonAsync($"configuracion/metodos-pago/{id}", new { Nombre = nombre }),
+            "Método de pago actualizado.",
+            "No se pudo editar el método de pago.");
+
+        return (resultado.Success, resultado.Message);
+    }
+
     public async Task<(bool Success, string Message)> CambiarEstadoMetodoPagoAsync(int id, bool activo)
     {
         var resultado = await EjecutarAsync<object>(

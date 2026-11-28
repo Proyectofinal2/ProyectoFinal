@@ -50,7 +50,9 @@ public class MesasService(
         var resumen = new ResumenMesasResponse
         {
             MesasHabilitadas = totalHabilitadas,
-            MesasDisponibles = mesasHabilitadas.Count(x => x.Respuesta.Estado == "Disponible"),
+            // Una mesa con reserva proxima sigue libre, pero no esta disponible para otra persona.
+            MesasDisponibles = mesasHabilitadas.Count(x => x.Respuesta.Estado == "Disponible" && !x.Respuesta.EsProxima),
+            MesasReservadas = mesasHabilitadas.Count(x => x.Respuesta.Estado == "Disponible" && x.Respuesta.EsProxima),
             MesasOcupadas = mesasOcupadas,
             CuentasAbiertas = cuentasPorReserva.Count,
             ConsumoEnCurso = cuentasPorReserva.Sum(c => c.Total),

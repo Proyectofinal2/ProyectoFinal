@@ -10,6 +10,9 @@ public interface IClientesRepository
     /// </summary>
     Task<Cliente?> ObtenerPorTelefonoAsync(string telefono);
 
+    // Cliente con el mismo telefono, nombre y apellido (sin importar mayusculas ni espacios extremos).
+    Task<Cliente?> ObtenerPorTelefonoYNombreAsync(string telefono, string nombre, string? apellido);
+
     void Agregar(Cliente cliente);
 
     Task GuardarCambiosAsync();

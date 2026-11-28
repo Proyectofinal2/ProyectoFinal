@@ -16,8 +16,9 @@ public class MetodosPagoRepository(MonteCarloDbContext context) : IMetodosPagoRe
     public Task<List<MetodoPago>> ObtenerTodosAsync() =>
         context.MetodosPago.OrderBy(m => m.IdMetodoPago).ToListAsync();
 
-    public Task<bool> ExisteNombreAsync(string nombre) =>
-        context.MetodosPago.AnyAsync(m => m.Nombre.ToLower() == nombre.ToLower());
+    public Task<bool> ExisteNombreAsync(string nombre, int? excluirId = null) =>
+        context.MetodosPago.AnyAsync(m => m.Nombre.ToLower() == nombre.ToLower()
+            && (excluirId == null || m.IdMetodoPago != excluirId));
 
     public void Agregar(MetodoPago metodo) => context.MetodosPago.Add(metodo);
 

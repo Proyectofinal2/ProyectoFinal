@@ -111,15 +111,6 @@ public class MesasController(IMesasApiService mesasApiService, IReservasApiServi
         return Json(new { success, message, data });
     }
 
-    [Authorize(Roles = Roles.General)]
-    [HttpDelete("{id:int}")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Eliminar(int id)
-    {
-        var (success, message) = await mesasApiService.EliminarMesaAsync(id);
-        return Json(new { success, message });
-    }
-
     public record ReservaBody(string CodigoReserva);
     public record CrearWalkInBody(int CantidadPersonas, List<int> IdsMesa);
     public record CrearMesaBody(int NumeroMesa, int Capacidad, int PosX, int PosY);

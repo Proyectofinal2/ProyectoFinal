@@ -439,7 +439,7 @@ else
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Volver</button>
 
-                <form asp-action="cambiar-estado" method="post">
+                <form asp-action="CambiarEstado" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="codigo" id="cancelarCodigo" />
                     <input type="hidden" name="nuevoEstado" value="Cancelada" />

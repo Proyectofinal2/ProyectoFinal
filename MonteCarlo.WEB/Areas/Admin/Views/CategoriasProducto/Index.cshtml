@@ -1,7 +1,7 @@
 @*
     HU-CON-001 — Categorias del menu.
 
-    Cualquier administrador las crea, renombra, reordena y deshabilita; solo se elimina una sin productos.
+    Cualquier administrador las crea, renombra, reordena y deshabilita; las categorias no se eliminan.
     - Renombrar y crear ocurren en la misma fila (?editar=id / ?nueva=true), sin salir de la lista.
     - Las flechas cambian el orden del menu y del selector de consumo.
     - Deshabilitar (o habilitar) una categoria hace lo mismo con todos sus productos; el dialogo
@@ -149,22 +149,6 @@ else
                                 <i class="bi bi-check-circle" aria-hidden="true"></i><span class="visually-hidden">Habilitar</span>
                             </button>
                         }
-
-                        @if (categoria.TotalProductos == 0)
-                        {
-                            @* Solo se puede eliminar una categoria sin productos (la API tambien lo exige). *@
-                            <button type="button" class="mc-icon-btn mc-icon-btn--danger"
-                                    data-bs-toggle="tooltip" data-bs-title="@($"Eliminar «{categoria.Nombre}»: no tiene productos")"
-                                    data-mc-confirm
-                                    data-mc-confirm-title="@($"Eliminar «{categoria.Nombre}»")"
-                                    data-mc-confirm-body="Esta categoría no tiene productos. Se eliminará de forma definitiva y dejará de aparecer en el menú y en el selector de consumo. Su historial de cambios se conserva. ¿Estás seguro?"
-                                    data-mc-confirm-action="@Url.Action("Eliminar", new { id = categoria.IdCategoria })"
-                                    data-mc-confirm-label="Eliminar categoría"
-                                    data-mc-confirm-variant="danger"
-                                    aria-label="Eliminar @categoria.Nombre">
-                                <i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Eliminar</span>
-                            </button>
-                        }
                     </div>
                 </div>
             }
@@ -196,7 +180,7 @@ else
     </div>
 
     <p class="form-text mt-3">
-        El orden de esta lista es el del menú y el del selector de consumo. Solo se elimina una categoría sin productos;
-        deshabilitar una categoría deshabilita todos sus productos, y habilitarla los habilita de nuevo.
+        El orden de esta lista es el del menú y el del selector de consumo.
+        Deshabilitar una categoría deshabilita todos sus productos, y habilitarla los habilita de nuevo.
     </p>
 }

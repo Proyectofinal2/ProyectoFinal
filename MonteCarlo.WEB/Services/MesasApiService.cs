@@ -64,15 +64,6 @@ public class MesasApiService(HttpClient httpClient, ILogger<MesasApiService> log
             "Posicion actualizada.",
             "No se pudo actualizar la posicion. Intenta de nuevo.");
 
-    public async Task<(bool Success, string Message)> EliminarMesaAsync(int idMesa)
-    {
-        var (success, message, _) = await EjecutarAsync<object>(
-            () => httpClient.DeleteAsync($"mesas/{idMesa}"),
-            "Mesa eliminada.",
-            "No se pudo eliminar la mesa. Intenta de nuevo.");
-        return (success, message);
-    }
-
     private async Task<(bool Success, string Message, T? Data)> EjecutarAsync<T>(
         Func<Task<HttpResponseMessage>> llamada, string mensajeExito, string mensajeError)
     {

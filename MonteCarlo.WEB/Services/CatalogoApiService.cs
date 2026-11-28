@@ -44,14 +44,6 @@ public class CatalogoApiService(HttpClient httpClient, ILogger<CatalogoApiServic
             () => httpClient.PutAsJsonAsync($"productos/{idProducto}", new { nombre, precio, idCategoria }),
             "El producto fue actualizado.", "No se pudo actualizar el producto. Intenta de nuevo.");
 
-    public async Task<(bool Success, string Message)> EliminarProductoAsync(int idProducto)
-    {
-        var (success, message, _) = await EjecutarAsync<ProductoApiResponse>(
-            () => httpClient.DeleteAsync($"productos/{idProducto}"),
-            "El producto fue eliminado.", "No se pudo eliminar el producto. Intenta de nuevo.");
-        return (success, message);
-    }
-
     public Task<(bool Success, string Message, ProductoApiResponse? Data)> DeshabilitarProductoAsync(int idProducto) =>
         EjecutarAsync<ProductoApiResponse>(
             () => httpClient.PostAsync($"productos/{idProducto}/deshabilitar", null),
@@ -107,14 +99,6 @@ public class CatalogoApiService(HttpClient httpClient, ILogger<CatalogoApiServic
         EjecutarAsync<CambioEstadoCategoriaApiResponse>(
             () => httpClient.PostAsync($"categorias-producto/{idCategoria}/deshabilitar", null),
             "La categoría fue deshabilitada.", "No se pudo deshabilitar la categoría. Intenta de nuevo.");
-
-    public async Task<(bool Success, string Message)> EliminarCategoriaAsync(int idCategoria)
-    {
-        var (success, message, _) = await EjecutarAsync<CategoriaProductoApiResponse>(
-            () => httpClient.DeleteAsync($"categorias-producto/{idCategoria}"),
-            "La categoría fue eliminada.", "No se pudo eliminar la categoría. Intenta de nuevo.");
-        return (success, message);
-    }
 
     public Task<(bool Success, string Message, CambioEstadoCategoriaApiResponse? Data)> HabilitarCategoriaAsync(int idCategoria) =>
         EjecutarAsync<CambioEstadoCategoriaApiResponse>(
