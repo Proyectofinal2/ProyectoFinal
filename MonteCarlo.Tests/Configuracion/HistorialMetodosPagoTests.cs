@@ -21,7 +21,7 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
     [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
     public async Task Crear_registraElMetodoYLaAuditoriaConElResponsable()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var nombre = $"Pago {Guid.NewGuid():N}"[..30];
 
         var resultado = await S.Configuracion.CrearMetodoPagoAsync(
@@ -41,7 +41,7 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
     [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
     public async Task CambiarEstado_registraSoloCambiosEfectivos()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var nombre = $"Pago {Guid.NewGuid():N}"[..30];
         var creado = await S.Configuracion.CrearMetodoPagoAsync(
             new CrearMetodoPagoRequest { Nombre = nombre }, responsable.IdUsuario);
@@ -65,7 +65,7 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
     [Trait("HU", "CFG-007"), Trait("Escenario", "Auditoría")]
     public async Task Crear_duplicadoNoRegistraAuditoria()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var existente = Mundo.IdMetodoPago;
         await using var db = Mundo.NuevoContexto();
         var nombreExistente = await db.MetodosPago.AsNoTracking()
@@ -80,7 +80,7 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
 
     private async Task<(int IdMetodoPago, int IdUsuario, string Nombre)> CrearMetodoAsync()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var nombre = $"Pago {Guid.NewGuid():N}"[..28];
         var creado = await S.Configuracion.CrearMetodoPagoAsync(
             new CrearMetodoPagoRequest { Nombre = nombre }, responsable.IdUsuario);
@@ -136,7 +136,7 @@ public class HistorialMetodosPagoTests(SqlServerFixture fixture) : PruebaSql(fix
     [Trait("HU", "CFG-007"), Trait("Escenario", "Consulta")]
     public async Task Consultar_filtraPorMetodoYPaginaDeDiezRegistros()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         const string prefijo = "Filtro auditoria ";
         for (var indice = 1; indice <= 11; indice++)
         {

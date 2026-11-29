@@ -8,7 +8,7 @@ namespace MonteCarlo.API.Controllers;
 /// Historial de cambios en cierres fijos y eventuales.
 [ApiController]
 [Route("api/historial-cierres")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialCierresController(IHistorialCierresService historialCierresService) : ControllerBase
 {
     [HttpGet]

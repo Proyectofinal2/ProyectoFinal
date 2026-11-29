@@ -8,7 +8,7 @@ namespace MonteCarlo.API.Controllers;
 /// <summary>Consulta de la auditoria de los horarios regulares de operacion.</summary>
 [ApiController]
 [Route("api/historial-horarios-operacion")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialHorariosOperacionController(
     IHistorialHorarioOperacionService historialService) : ControllerBase
 {

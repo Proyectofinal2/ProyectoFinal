@@ -30,10 +30,10 @@ namespace MonteCarlo.API.Data.Repositories.Interfaces
         Task<Usuario?> ObtenerPorIdAsync(int id);
 
         /// <summary>
-        /// Counts the active "General" accounts other than <paramref name="idExcluido"/>.
-        /// Used to never leave the system without an active General administrator.
+        /// Counts the active "Administrador" accounts other than <paramref name="idExcluido"/>.
+        /// Used to never leave the system without an active Administrador.
         /// </summary>
-        Task<int> ContarOtrosGeneralesActivosAsync(int idExcluido);
+        Task<int> ContarOtrosAdministradoresActivosAsync(int idExcluido);
 
         /// <summary>
         /// Saves the changes already applied to tracked users together with their audit rows (one transaction).

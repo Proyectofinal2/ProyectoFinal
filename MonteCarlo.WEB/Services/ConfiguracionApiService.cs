@@ -5,7 +5,7 @@ using MonteCarlo.WEB.Services.Interfaces;
 namespace MonteCarlo.WEB.Services;
 
 
-/// Consume los endpoints de configuración de la API (solo rol General).
+/// Consume los endpoints de configuración de la API (solo rol Administrador).
 /// HU-CFG-001: umbral de confirmación automática.
 /// HU-CFG-002: cierres fijos semanales.
 /// El Bearer token lo agrega AuthTokenHandler.

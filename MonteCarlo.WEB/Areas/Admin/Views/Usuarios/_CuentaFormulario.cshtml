@@ -3,7 +3,7 @@
     para el fetch del modal, y la vista Index lo incluye (modal abierto) cuando el POST fallo por validacion.
 
     - «Guardar cambios» se habilita solo si algo difiere de lo guardado (data-mc-original) y el pie dice que cambia.
-    - El rol se elige en tarjetas. Se bloquea en la cuenta propia y en la unica cuenta General activa (la API
+    - El rol se elige en tarjetas. Se bloquea en la cuenta propia y en la unica cuenta Administrador activa (la API
       aplica las mismas reglas). Un grupo deshabilitado no viaja en el POST: el rol actual va en un campo oculto.
     - No incluye contrasena ni estado (Desactivar / Reactivar viven en el listado).
 *@
@@ -75,22 +75,22 @@
 
                 <div class="mc-rol-grid">
                     <label class="mc-rol-card">
-                        <input type="radio" name="Rol" value="@Roles.Regular" class="mc-rol-card__input"
-                               checked="@(Model.Rol == Roles.Regular)" />
+                        <input type="radio" name="Rol" value="@Roles.Operador" class="mc-rol-card__input"
+                               checked="@(Model.Rol == Roles.Operador)" />
                         <span class="mc-rol-card__icono" aria-hidden="true"><i class="bi bi-person"></i></span>
                         <span class="mc-rol-card__texto">
-                            <strong>Administrador Regular</strong>
+                            <strong>Operador</strong>
                             <small>Reservas, mesas y ventas. No administra cuentas.</small>
                         </span>
                         <i class="bi bi-check-circle-fill mc-rol-card__check" aria-hidden="true"></i>
                     </label>
 
                     <label class="mc-rol-card">
-                        <input type="radio" name="Rol" value="@Roles.General" class="mc-rol-card__input"
-                               checked="@(Model.Rol == Roles.General)" />
+                        <input type="radio" name="Rol" value="@Roles.Administrador" class="mc-rol-card__input"
+                               checked="@(Model.Rol == Roles.Administrador)" />
                         <span class="mc-rol-card__icono" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
                         <span class="mc-rol-card__texto">
-                            <strong>Administrador General</strong>
+                            <strong>Administrador</strong>
                             <small>Además, administra cuentas y consulta los historiales.</small>
                         </span>
                         <i class="bi bi-check-circle-fill mc-rol-card__check" aria-hidden="true"></i>

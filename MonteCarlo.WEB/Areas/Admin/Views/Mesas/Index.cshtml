@@ -8,7 +8,7 @@
       estado visual. Sentar un cliente sin reserva en 1 mesa o en 2 adyacentes, registrar la llegada
       de una reserva (Cliente llego / No Show) y abrir la cuenta de la mesa (_Cuenta: pedidos, cobro,
       liberar sin consumo). Las acciones sobre la cuenta las atiende Admin/VentasController.
-    - "Editar salon" (solo rol General, HU-MES-001/002/003/006): crear, arrastrar, cambiar capacidad
+    - "Editar salon" (solo rol Administrador, HU-MES-001/002/003/006): crear, arrastrar, cambiar capacidad
       y habilitar/deshabilitar mesas. La validacion de negocio vive en MesasService (API).
 
     Cada accion persiste de inmediato (sin "Guardar cambios" en lote). Replica visual del mockup
@@ -27,7 +27,7 @@
     </a>
 }
 
-<div class="mc-mesas-card" id="mc-mesas-root" data-es-administrador-general="@(Model.EsAdministradorGeneral ? "true" : "false")">
+<div class="mc-mesas-card" id="mc-mesas-root" data-es-administrador="@(Model.EsAdministrador ? "true" : "false")">
     <div class="mc-mesas-toolbar">
         <p id="mc-mode-hint"></p>
         <div class="mc-resumen d-none" id="mc-resumen" role="status"></div>
@@ -36,7 +36,7 @@
             <button type="button" data-vista="plano" aria-pressed="false">Plano</button>
         </div>
         <div class="mc-mesas-modos" id="mc-mode-switch">
-            @if (Model.EsAdministradorGeneral)
+            @if (Model.EsAdministrador)
             {
                 <button type="button" data-modo="editar" id="btn-modo-editar">Editar salon</button>
             }

@@ -9,7 +9,7 @@ namespace MonteCarlo.API.Controllers;
 /// Cierres eventuales en fechas puntuales y manejo de las reservas existentes.
 [ApiController]
 [Route("api/cierres-eventuales")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class CierresEventualesController(ICierresEventualesService cierresEventualesService) : ControllerBase
 {
     private int IdUsuarioAutenticado =>

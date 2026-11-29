@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using MonteCarlo.WEB.Models.Configuracion;
 using MonteCarlo.WEB.Services.Interfaces;
+using MonteCarlo.WEB.Models.Autenticacion;
 
 namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 [Area("Admin")]
 [Route("admin/metodos-pago")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class MetodosPagoController(IConfiguracionApiService configuracionApiService) : Controller
 {
     [HttpGet("")]

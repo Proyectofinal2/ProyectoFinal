@@ -8,10 +8,10 @@ namespace MonteCarlo.API.Controllers;
 
 /// HU-CFG-001 / HU-CFG-006: parametros dinamicos del sistema (ConfiguracionSistema).
 /// No hay un set fijo de claves: se expone todo lo que exista en la tabla.
-/// Solo el rol "General" puede consultarlos y modificarlos.
+/// Solo el rol "Administrador" puede consultarlos y modificarlos.
 [ApiController]
 [Route("api/configuracion")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class ConfiguracionController(IConfiguracionService configuracionService) : ControllerBase
 {
     private int IdUsuarioAutenticado =>

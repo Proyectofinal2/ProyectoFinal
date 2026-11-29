@@ -8,7 +8,7 @@ namespace MonteCarlo.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class MesasController(IMesasService mesasService, IReservasService reservasService, IVentasService ventasService) : ControllerBase
 {
     /// <summary>HU-MES-002/HU-OPE-004: listado del canvas, completo solo si incluirDeshabilitadas.</summary>
@@ -55,7 +55,7 @@ public class MesasController(IMesasService mesasService, IReservasService reserv
     // HU-MES-001/002/003/006: CRUD minimo de mesas, alcance del
     // companero de equipo (ver MesasService para el detalle).
 
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPost]
     public async Task<IActionResult> Crear([FromBody] CrearMesaRequest request)
     {
@@ -63,7 +63,7 @@ public class MesasController(IMesasService mesasService, IReservasService reserv
         return Responder(result);
     }
 
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> ActualizarCapacidad(int id, [FromBody] ActualizarCapacidadRequest request)
     {
@@ -71,7 +71,7 @@ public class MesasController(IMesasService mesasService, IReservasService reserv
         return Responder(result);
     }
 
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}/estado")]
     public async Task<IActionResult> ActualizarEstado(int id, [FromBody] ActualizarEstadoRequest request)
     {
@@ -79,7 +79,7 @@ public class MesasController(IMesasService mesasService, IReservasService reserv
         return Responder(result);
     }
 
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}/posicion")]
     public async Task<IActionResult> ActualizarPosicion(int id, [FromBody] ActualizarPosicionRequest request)
     {
@@ -87,7 +87,7 @@ public class MesasController(IMesasService mesasService, IReservasService reserv
         return Responder(result);
     }
 
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Eliminar(int id)
     {

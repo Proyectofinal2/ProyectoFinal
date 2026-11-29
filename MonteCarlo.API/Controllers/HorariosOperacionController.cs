@@ -9,7 +9,7 @@ namespace MonteCarlo.API.Controllers;
 /// <summary>HU-CFG-005: horarios regulares de operación por día de la semana.</summary>
 [ApiController]
 [Route("api/horarios-operacion")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class HorariosOperacionController(IHorariosOperacionService horariosOperacionService) : ControllerBase
 {
     private int IdUsuarioAutenticado =>

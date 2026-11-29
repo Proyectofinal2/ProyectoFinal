@@ -7,11 +7,11 @@ using MonteCarlo.API.Services.Interfaces;
 namespace MonteCarlo.API.Controllers;
 
 /// <summary>
-/// Cuenta abierta de la mesa y cobro (HU-CON-002). Lo opera cualquier administrador (General y Regular).
+/// Cuenta abierta de la mesa y cobro (HU-CON-002). Lo opera cualquier administrador (Administrador y Operador).
 /// </summary>
 [ApiController]
 [Route("api")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class VentasController(IVentasService ventasService) : ControllerBase
 {
     /// <summary>Tasa vigente para estimar ventas que todavía no se han creado.</summary>

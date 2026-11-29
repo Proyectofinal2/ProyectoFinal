@@ -7,7 +7,7 @@ public class HistorialCatalogoResponse
     public DateTime Fecha { get; set; }
     public string Usuario { get; set; } = null!;
 
-    /// <summary>Rol del administrador que hizo el cambio: General / Regular.</summary>
+    /// <summary>Rol del administrador que hizo el cambio: Administrador / Operador.</summary>
     public string RolUsuario { get; set; } = null!;
 
     /// <summary>Producto / Categoria.</summary>

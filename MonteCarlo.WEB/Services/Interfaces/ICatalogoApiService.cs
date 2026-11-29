@@ -40,7 +40,7 @@ public interface ICatalogoApiService
 
     Task<(bool Success, string Message, CambioEstadoCategoriaApiResponse? Data)> HabilitarCategoriaAsync(int idCategoria);
 
-    // Historial (solo Administrador General)
+    // Historial (solo Administrador)
     Task<(bool Success, string Message, PaginaApiResponse<HistorialCatalogoApiResponse>? Data)> ObtenerHistorialAsync(
         string? busqueda, string? tipo, int? idUsuario, string? accion, int pagina);
 

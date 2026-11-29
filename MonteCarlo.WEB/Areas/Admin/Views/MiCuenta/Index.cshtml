@@ -14,7 +14,7 @@
     var nombreCompleto = User.Identity?.Name ?? "";
     var nombreUsuario = User.FindFirst("nombre_usuario")?.Value ?? "";
     var correo = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "";
-    var rol = User.IsInRole("General") ? "Administrador General" : "Administrador";
+    var rol = User.IsInRole("Administrador") ? "Administrador" : "Operador";
 }
 
 <div class="row g-4">
@@ -43,10 +43,10 @@
                 </dl>
 
                 @* Estos datos no se editan desde aqui: cambiarlos es
-                   competencia del Administrador General (HU-AUT-005). *@
+                   competencia del Administrador (HU-AUT-005). *@
                 <p class="form-text mt-4 mb-0">
                     Para modificar tu nombre, usuario o correo, solicitalo a un
-                    Administrador General.
+                    Administrador.
                 </p>
             </div>
         </div>

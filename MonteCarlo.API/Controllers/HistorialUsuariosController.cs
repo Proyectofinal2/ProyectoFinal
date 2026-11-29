@@ -5,10 +5,10 @@ using MonteCarlo.API.Services.Interfaces;
 
 namespace MonteCarlo.API.Controllers;
 
-/// <summary>Historial de cambios de cuentas de administrador (HU-AUT-007). Solo el rol "General".</summary>
+/// <summary>Historial de cambios de cuentas de administrador (HU-AUT-007). Solo el rol "Administrador".</summary>
 [ApiController]
 [Route("api/historial-usuarios")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialUsuariosController(IHistorialUsuarioService historialService) : ControllerBase
 {
     /// <summary>

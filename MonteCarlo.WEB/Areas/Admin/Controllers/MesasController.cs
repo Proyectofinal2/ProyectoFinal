@@ -12,13 +12,13 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// que el resto de los *ApiService del proyecto (Bearer token via AuthTokenHandler).
 [Area("Admin")]
 [Route("admin/mesas")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class MesasController(IMesasApiService mesasApiService, IReservasApiService reservasApiService) : Controller
 {
     [HttpGet]
     public IActionResult Index() => View(new MesasIndexViewModel
     {
-        EsAdministradorGeneral = User.IsInRole(Roles.General)
+        EsAdministrador = User.IsInRole(Roles.Administrador)
     });
 
     [HttpGet("listado")]
@@ -75,7 +75,7 @@ public class MesasController(IMesasApiService mesasApiService, IReservasApiServi
     // vive del lado de la API (MesasService.cs).
     // ============================================================
 
-    [Authorize(Roles = Roles.General)]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Crear([FromBody] CrearMesaBody body)
@@ -84,7 +84,7 @@ public class MesasController(IMesasApiService mesasApiService, IReservasApiServi
         return Json(new { success, message, data });
     }
 
-    [Authorize(Roles = Roles.General)]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}/capacidad")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ActualizarCapacidad(int id, [FromBody] ActualizarCapacidadBody body)
@@ -93,7 +93,7 @@ public class MesasController(IMesasApiService mesasApiService, IReservasApiServi
         return Json(new { success, message, data });
     }
 
-    [Authorize(Roles = Roles.General)]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}/estado")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ActualizarEstado(int id, [FromBody] ActualizarEstadoBody body)
@@ -102,7 +102,7 @@ public class MesasController(IMesasApiService mesasApiService, IReservasApiServi
         return Json(new { success, message, data });
     }
 
-    [Authorize(Roles = Roles.General)]
+    [Authorize(Roles = Roles.Administrador)]
     [HttpPut("{id:int}/posicion")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ActualizarPosicion(int id, [FromBody] ActualizarPosicionBody body)
