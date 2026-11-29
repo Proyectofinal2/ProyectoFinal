@@ -1,0 +1,32 @@
+name: Deploy Render
+
+# Publica API y WEB en Render cada vez que se integra algo a main (o a mano desde Actions).
+# Secrets del repo: RENDER_API_DEPLOY_HOOK y RENDER_WEB_DEPLOY_HOOK (Settings -> Deploy Hook en cada servicio).
+# Los alter_database nuevos se aplican a mano en la base antes de integrar.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-render
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        servicio: [API, WEB]
+    steps:
+      - name: Publicar ${{ matrix.servicio }}
+        env:
+          HOOK: ${{ matrix.servicio == 'API' && secrets.RENDER_API_DEPLOY_HOOK || secrets.RENDER_WEB_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Falta el secret del Deploy Hook de ${{ matrix.servicio }}."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 3 -X POST "$HOOK" > /dev/null
+          echo "Publicacion de ${{ matrix.servicio }} solicitada. El avance se ve en Render."

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.vs/
+**/appsettings.Development.json
+.git/
+.github/
+deploy/
+MonteCarlo.Tests/
