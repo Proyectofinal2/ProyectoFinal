@@ -79,7 +79,7 @@ public sealed class Mundo : IDisposable
 
     // ---------- Cuentas de administrador ----------
 
-    public Usuario CrearUsuario(string rol = "Regular", bool activo = true)
+    public Usuario CrearUsuario(string rol = "Operador", bool activo = true)
     {
         using var db = NuevoContexto();
         var n = Siguiente();

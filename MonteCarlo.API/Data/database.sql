@@ -168,8 +168,8 @@ GO
    Independiente del flujo de reservas
    HU-AUT-001: intentos fallidos + bloqueo temporal
    HU-AUT-003: recuperacion de contrasena (ver tabla aparte)
-   HU-AUT-005/006: Rol distingue General (puede crear/desactivar
-        otras cuentas) de Regular (no puede)
+   HU-AUT-005/006: Rol distingue Administrador (puede crear/desactivar
+        otras cuentas) de Operador (no puede)
    ------------------------------------------------------------ */
 CREATE TABLE dbo.Usuario (
     IdUsuario          INT IDENTITY(1,1) NOT NULL,
@@ -177,7 +177,7 @@ CREATE TABLE dbo.Usuario (
     NombreCompleto     NVARCHAR(120) NOT NULL,
     CorreoElectronico  NVARCHAR(120) NOT NULL,
     CorreoPersonal     NVARCHAR(120) NULL, -- Backup para recuperacion de contrasena (HU-AUT-003)
-    Rol                NVARCHAR(20)  NOT NULL DEFAULT 'Regular', -- 'General' / 'Regular'
+    Rol                NVARCHAR(20)  NOT NULL DEFAULT 'Operador', -- 'Administrador' / 'Operador'
     ContrasenaHash     NVARCHAR(255) NOT NULL,
     Activo             BIT           NOT NULL DEFAULT 1,
     IntentosFallidos   INT           NOT NULL DEFAULT 0,
@@ -186,7 +186,7 @@ CREATE TABLE dbo.Usuario (
     CONSTRAINT PK_Usuario PRIMARY KEY (IdUsuario),
     CONSTRAINT UQ_Usuario_NombreUsuario UNIQUE (NombreUsuario),
     CONSTRAINT UQ_Usuario_Correo UNIQUE (CorreoElectronico),
-    CONSTRAINT CK_Usuario_Rol CHECK (Rol IN ('General', 'Regular'))
+    CONSTRAINT CK_Usuario_Rol CHECK (Rol IN ('Administrador', 'Operador'))
 );
 GO
 
@@ -950,7 +950,7 @@ GO
 
 
 /* ------------------------------------------------------------
-   Datos base: primera cuenta de Administrador General
+   Datos base: primera cuenta de Administrador
    (HU-AUT-006 - bootstrap). Se crea por script porque ningun
    administrador puede existir todavia para crearla desde el
    sistema.
@@ -963,5 +963,5 @@ GO
    ambiente real sin hacerlo primero.
    ------------------------------------------------------------ */
 INSERT INTO dbo.Usuario (NombreUsuario, NombreCompleto, CorreoElectronico, ContrasenaHash, Rol) VALUES
-    ('admin', 'Administrador General', 'admin@miradormontecarlo.com', '$2a$11$uq75mtIS2h2j4frwtVXWqehailPBy18igZljAHV0FKwDgWNHsmp0W', 'General');
+    ('admin', 'Administrador', 'admin@miradormontecarlo.com', '$2a$11$uq75mtIS2h2j4frwtVXWqehailPBy18igZljAHV0FKwDgWNHsmp0W', 'Administrador');
 GO

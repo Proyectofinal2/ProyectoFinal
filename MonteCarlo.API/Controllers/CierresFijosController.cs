@@ -8,11 +8,11 @@ namespace MonteCarlo.API.Controllers;
 
 
 /// HU-CFG-002: días fijos de cierre semanal.
-/// Solo el rol "General" puede consultarlos y modificarlos.
+/// Solo el rol "Administrador" puede consultarlos y modificarlos.
 
 [ApiController]
 [Route("api/cierres-fijos")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class CierresFijosController(ICierresFijosService cierresFijosService) : ControllerBase
 {
     private int IdUsuarioAutenticado =>

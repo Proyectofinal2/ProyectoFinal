@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MonteCarlo.WEB.Models.Panel;
 using MonteCarlo.WEB.Services.Interfaces;
+using MonteCarlo.WEB.Models.Autenticacion;
 
 namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
@@ -11,7 +12,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// </summary>
 [Area("Admin")]
 [Route("admin/panel")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class PanelController(
     IMesasApiService mesasApiService,
     IReservasApiService reservasApiService,

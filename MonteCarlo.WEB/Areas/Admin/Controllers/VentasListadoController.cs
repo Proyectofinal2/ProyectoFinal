@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using MonteCarlo.WEB.Models.Ventas;
 using MonteCarlo.WEB.Services.Interfaces;
+using MonteCarlo.WEB.Models.Autenticacion;
 
 namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 [Area("Admin")]
 [Route("admin/ventas/listado")] // Ruta exclusiva
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class VentasListadoController(IVentasApiService ventasApiService) : Controller
 {
     [HttpGet("")]

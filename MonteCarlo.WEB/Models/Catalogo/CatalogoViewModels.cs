@@ -65,7 +65,7 @@ public class ProductoFormViewModel
     [ValidateNever]
     public List<CategoriaProductoApiResponse> Categorias { get; set; } = [];
 
-    /// <summary>Solo para el Administrador General; null si no puede verlo.</summary>
+    /// <summary>Solo para el Administrador; null si no puede verlo.</summary>
     [ValidateNever]
     public List<HistorialCatalogoApiResponse>? Historial { get; set; }
 
@@ -87,7 +87,7 @@ public class CategoriasIndexViewModel
     public string? ErrorEdicion { get; set; }
 }
 
-/// <summary>Pestana Historial de cambios (solo Administrador General): filtros y una pagina de resultados.</summary>
+/// <summary>Pestana Historial de cambios (solo Administrador): filtros y una pagina de resultados.</summary>
 public class HistorialCatalogoViewModel
 {
     public string? Busqueda { get; set; }

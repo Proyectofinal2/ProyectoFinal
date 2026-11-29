@@ -9,11 +9,11 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 /// <summary>
 /// HU-CON-001: historial de cambios de productos y categorias, paginado de 10 en 10.
-/// Solo el Administrador General; la API lo exige tambien.
+/// Solo el Administrador; la API lo exige tambien.
 /// </summary>
 [Area("Admin")]
 [Route("admin/productos/historial")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialCatalogoController(ICatalogoApiService catalogoApiService) : Controller
 {
     [HttpGet("")]

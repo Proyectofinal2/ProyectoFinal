@@ -10,7 +10,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// <summary>HU-CFG-005: configuración de horarios regulares de operación.</summary>
 [Area("Admin")]
 [Route("admin/horarios-operacion")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class HorariosOperacionController(IConfiguracionApiService configuracionApiService) : Controller
 {
     [HttpGet]

@@ -14,10 +14,10 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// </summary>
 [Area("Admin")]
 [Route("admin/productos")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class ProductosController(ICatalogoApiService catalogoApiService) : Controller
 {
-    private bool EsAdministradorGeneral => User.IsInRole(Roles.General);
+    private bool EsAdministrador => User.IsInRole(Roles.Administrador);
 
     // ------------------------------------------------------------
     // Listado
@@ -181,10 +181,10 @@ public class ProductosController(ICatalogoApiService catalogoApiService) : Contr
         return true;
     }
 
-    /// <summary>El historial del producto solo lo ve el Administrador General; la API lo exige tambien.</summary>
+    /// <summary>El historial del producto solo lo ve el Administrador; la API lo exige tambien.</summary>
     private async Task CargarHistorialAsync(ProductoFormViewModel formulario)
     {
-        if (!EsAdministradorGeneral)
+        if (!EsAdministrador)
             return;
 
         var (success, _, historial) = await catalogoApiService.ObtenerHistorialProductoAsync(formulario.IdProducto);

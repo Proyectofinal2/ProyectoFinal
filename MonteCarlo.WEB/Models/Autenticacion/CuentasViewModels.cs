@@ -26,10 +26,13 @@ public static class Roles
     /// Unico rol que puede crear, desactivar y reactivar cuentas
     /// (HU-AUT-005 y HU-AUT-006).
     /// </summary>
-    public const string General = "General";
+    public const string Administrador = "Administrador";
 
     /// <summary>Sin acceso a la gestion de cuentas.</summary>
-    public const string Regular = "Regular";
+    public const string Operador = "Operador";
+
+    /// <summary>Para [Authorize(Roles = ...)]: cualquier cuenta administrativa.</summary>
+    public const string AdministradorYOperador = Administrador + "," + Operador;
 }
 
 /// <summary>HU-AUT-005: alta de una cuenta de administrador.</summary>
@@ -68,7 +71,7 @@ public class NuevaCuentaViewModel
 
     [Required(ErrorMessage = "Selecciona un rol.")]
     [Display(Name = "Rol")]
-    public string Rol { get; set; } = Roles.Regular;
+    public string Rol { get; set; } = Roles.Operador;
 }
 
 /// <summary>
@@ -103,9 +106,9 @@ public class EditarCuentaViewModel
     public string NombreUsuario { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Selecciona un rol.")]
-    [RegularExpression("^(General|Regular)$", ErrorMessage = "Rol invalido.")]
+    [RegularExpression("^(Administrador|Operador)$", ErrorMessage = "Rol invalido.")]
     [Display(Name = "Rol")]
-    public string Rol { get; set; } = Roles.Regular;
+    public string Rol { get; set; } = Roles.Operador;
 
     /// <summary>
     /// Cuenta tal como esta guardada (no lo enviado en el formulario). Sirve para el encabezado del modal y para
@@ -120,13 +123,13 @@ public class EditarCuentaViewModel
     /// <summary>Cuenta de la sesion actual: no puede cambiar su propio rol.</summary>
     public bool EsCuentaPropia { get; set; }
 
-    /// <summary>Unica cuenta General activa: no se le puede quitar el rol (la API lo valida tambien).</summary>
-    public bool EsUltimoGeneralActivo { get; set; }
+    /// <summary>Unica cuenta Administrador activa: no se le puede quitar el rol (la API lo valida tambien).</summary>
+    public bool EsUltimoAdministradorActivo { get; set; }
 
     /// <summary>Texto que explica por que el rol esta bloqueado; null si se puede cambiar.</summary>
     public string? MotivoRolBloqueado =>
         EsCuentaPropia ? "No puedes cambiar el rol de la cuenta con la que iniciaste sesion."
-        : EsUltimoGeneralActivo ? "Es la unica cuenta General activa: el sistema no puede quedarse sin una."
+        : EsUltimoAdministradorActivo ? "Es la unica cuenta Administrador activa: el sistema no puede quedarse sin una."
         : null;
 
     public bool RolBloqueado => MotivoRolBloqueado is not null;
@@ -139,7 +142,7 @@ public class CuentaFilaViewModel
     public string NombreCompleto { get; init; } = string.Empty;
     public string NombreUsuario { get; init; } = string.Empty;
     public string CorreoElectronico { get; init; } = string.Empty;
-    public string Rol { get; init; } = Roles.Regular;
+    public string Rol { get; init; } = Roles.Operador;
     public bool Activa { get; init; }
 
     /// <summary>
@@ -149,11 +152,11 @@ public class CuentaFilaViewModel
     /// </summary>
     public bool EsCuentaPropia { get; init; }
 
-    public bool EsAdministradorGeneral => Rol == Roles.General;
+    public bool EsAdministrador => Rol == Roles.Administrador;
 
-    public string RolLegible => EsAdministradorGeneral
-        ? "Administrador General"
-        : "Administrador Regular";
+    public string RolLegible => EsAdministrador
+        ? "Administrador"
+        : "Operador";
 
     public string Iniciales => CuentaUi.Iniciales(NombreCompleto);
 }

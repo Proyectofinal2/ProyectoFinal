@@ -1,5 +1,5 @@
 (function () {
-    const esAdministradorGeneral = document.getElementById("mc-mesas-root").dataset.esAdministradorGeneral === "true";
+    const esAdministrador = document.getElementById("mc-mesas-root").dataset.esAdministrador === "true";
     const RADIO_ADYACENCIA = 200;
 
     // HU-CON-002: "Atender mesas" es el modo inicial para todos los roles.
@@ -689,7 +689,7 @@
     function aplicarModo() {
         document.querySelectorAll("#mc-mode-switch button").forEach(b => b.classList.toggle("is-active", b.dataset.modo === modo));
         document.getElementById("mc-buscar-bar").classList.toggle("is-visible", modo === "asignar");
-        document.getElementById("btn-fab-agregar").classList.toggle("is-visible", modo === "editar" && esAdministradorGeneral);
+        document.getElementById("btn-fab-agregar").classList.toggle("is-visible", modo === "editar" && esAdministrador);
         const hint = document.getElementById("mc-mode-hint");
         hint.textContent = "Arrastra las mesas para ubicarlas. Las lineas punteadas indican mesas adyacentes: se combinan automaticamente para un grupo que no cabe en una sola mesa.";
         hint.classList.toggle("d-none", modo !== "editar");

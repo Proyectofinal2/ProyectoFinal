@@ -5,7 +5,7 @@
 
     - Categoria: solo se elige entre las activas (grupo de opciones; no se escribe).
     - Precio: en colones; acepta 3500, 3 500, 3.500 o 3500,50.
-    - Historial: linea de tiempo del producto, solo para el Administrador General.
+    - Historial: linea de tiempo del producto, solo para el Administrador.
 *@
 @using MonteCarlo.WEB.Models.Catalogo
 @model ProductoFormViewModel
@@ -77,7 +77,7 @@
     <section class="mc-historial-panel" aria-labelledby="historial-titulo">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <h3 id="historial-titulo" class="fs-6 mb-0">Historial de cambios</h3>
-            <span class="mc-badge mc-badge--info">Solo Administrador General</span>
+            <span class="mc-badge mc-badge--info">Solo Administrador</span>
         </div>
 
         @if (Model.Historial.Count == 0)

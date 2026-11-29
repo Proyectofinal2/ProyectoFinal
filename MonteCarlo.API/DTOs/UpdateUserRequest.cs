@@ -24,7 +24,7 @@ public class UpdateUserRequest
     public string NombreUsuario { get; set; } = null!;
 
     [Required(ErrorMessage = "El rol es requerido.")]
-    [RegularExpression(@"^(General|Regular)\z", ErrorMessage = "Rol inválido.")]
+    [RegularExpression(@"^(Administrador|Operador)\z", ErrorMessage = "Rol inválido.")]
     public string Rol { get; set; } = null!;
 }
 

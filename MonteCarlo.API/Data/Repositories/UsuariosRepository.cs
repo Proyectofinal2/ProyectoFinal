@@ -79,8 +79,8 @@ public class UsuariosRepository(MonteCarloDbContext context) : IUsuariosReposito
         return await context.Usuarios.FirstOrDefaultAsync(u => u.IdUsuario == id);
     }
 
-    public Task<int> ContarOtrosGeneralesActivosAsync(int idExcluido) =>
-        context.Usuarios.CountAsync(u => u.Rol == "General" && u.Activo && u.IdUsuario != idExcluido);
+    public Task<int> ContarOtrosAdministradoresActivosAsync(int idExcluido) =>
+        context.Usuarios.CountAsync(u => u.Rol == Roles.Administrador && u.Activo && u.IdUsuario != idExcluido);
 
     /// <summary>
     /// Guarda los cambios pendientes de las cuentas rastreadas junto con sus filas de historial.

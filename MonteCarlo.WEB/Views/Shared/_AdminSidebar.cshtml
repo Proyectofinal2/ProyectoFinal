@@ -11,7 +11,7 @@
 *@
 @{
     var controladorActual = ViewContext.RouteData.Values["controller"]?.ToString();
-    var esAdministradorGeneral = User.IsInRole("General");
+    var esAdministrador = User.IsInRole("Administrador");
 }
 
 @functions {
@@ -79,7 +79,7 @@
                 </a>
             </li>
 
-            @if (esAdministradorGeneral)
+            @if (esAdministrador)
             {
                 <li class="mc-sidebar__section">Configuracion</li>
                 <li>

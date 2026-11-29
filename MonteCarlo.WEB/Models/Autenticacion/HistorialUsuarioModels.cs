@@ -11,7 +11,7 @@ public class HistorialUsuarioApiResponse
     /// <summary>Administrador que hizo el cambio.</summary>
     public string Usuario { get; set; } = "";
 
-    /// <summary>General / Regular.</summary>
+    /// <summary>Administrador / Operador.</summary>
     public string RolUsuario { get; set; } = "";
 
     public string RolLegible => string.IsNullOrEmpty(RolUsuario) ? "" : $"Administrador {RolUsuario}";
@@ -38,12 +38,10 @@ public class HistorialUsuarioApiResponse
         _ => Campo ?? ""
     };
 
-    /// <summary>Valor legible: el rol se muestra completo y un valor vacio como «(sin valor)».</summary>
+    /// <summary>Valor legible: un valor vacio como «(sin valor)».</summary>
     public string FormatearValor(string? valor) => valor switch
     {
         null or "" => "(sin valor)",
-        "General" when Campo == "Rol" => "Administrador General",
-        "Regular" when Campo == "Rol" => "Administrador Regular",
         _ => valor
     };
 

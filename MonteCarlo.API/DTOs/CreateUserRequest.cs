@@ -33,6 +33,6 @@ public class CreateUserRequest
     public string ContrasenaInicial { get; set; } = null!;
 
     [Required(ErrorMessage = "El rol es requerido.")]
-    [RegularExpression(@"^(General|Regular)\z", ErrorMessage = "Rol inválido.")]
-    public string Rol { get; set; } = "Regular";
+    [RegularExpression(@"^(Administrador|Operador)\z", ErrorMessage = "Rol inválido.")]
+    public string Rol { get; set; } = Roles.Operador;
 }

@@ -1,7 +1,7 @@
 namespace MonteCarlo.API.Data.Entities;
 
 /// <summary>
-/// Administrador del modulo administrativo. Rol: 'General' o 'Regular'.
+/// Administrador del modulo administrativo. Rol: 'Administrador' u 'Operador'.
 /// </summary>
 public class Usuario
 {
@@ -11,7 +11,7 @@ public class Usuario
     public string CorreoElectronico { get; set; } = null!;
     /// <summary>Correo personal para recuperación de contraseña (HU-AUT-003). Opcional.</summary>
     public string? CorreoPersonal { get; set; }
-    public string Rol { get; set; } = "Regular";
+    public string Rol { get; set; } = Roles.Operador;
     public string ContrasenaHash { get; set; } = null!;
     public bool Activo { get; set; } = true;
     public int IntentosFallidos { get; set; }

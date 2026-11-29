@@ -131,9 +131,9 @@ INSERT #Usu SELECT ROW_NUMBER() OVER (ORDER BY IdUsuario), IdUsuario, Rol FROM d
 DECLARE @nUsu INT = (SELECT COUNT(*) FROM #Usu);
 IF @nUsu = 0 THROW 50002, N'No hay usuarios activos.', 1;
 CREATE TABLE #UsuG (rn INT PRIMARY KEY, IdUsuario INT);
-INSERT #UsuG SELECT ROW_NUMBER() OVER (ORDER BY IdUsuario), IdUsuario FROM dbo.Usuario WHERE Activo = 1 AND Rol = N'General';
+INSERT #UsuG SELECT ROW_NUMBER() OVER (ORDER BY IdUsuario), IdUsuario FROM dbo.Usuario WHERE Activo = 1 AND Rol = N'Administrador';
 DECLARE @nUsuG INT = (SELECT COUNT(*) FROM #UsuG);
-IF @nUsuG = 0 THROW 50003, N'No hay usuarios activos con rol General (quien anula).', 1;
+IF @nUsuG = 0 THROW 50003, N'No hay usuarios activos con rol Administrador (quien anula).', 1;
 
 -- Metodos de pago activos
 CREATE TABLE #Met (rn INT PRIMARY KEY, IdMetodoPago INT);

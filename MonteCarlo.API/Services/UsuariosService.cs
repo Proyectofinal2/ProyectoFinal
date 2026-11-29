@@ -12,8 +12,6 @@ namespace MonteCarlo.API.Services;
 /// </summary>
 public class UsuariosService(IUsuariosRepository usuariosRepository) : IUsuariosService
 {
-    private const string General = "General";
-
     /// <summary>
     /// Crea un nuevo usuario administrador.
     /// Valida duplicidades y hashea la contraseña.
@@ -70,7 +68,7 @@ public class UsuariosService(IUsuariosRepository usuariosRepository) : IUsuarios
 
     /// <summary>
     /// Cambia el estado activo/inactivo de una cuenta.
-    /// HU-AUT-006, escenarios 2, 3 y 4 (no se puede desactivar la propia cuenta ni la última General activa).
+    /// HU-AUT-006, escenarios 2, 3 y 4 (no se puede desactivar la propia cuenta ni la última Administrador activa).
     /// HU-AUT-007: deja en el historial quién lo hizo, cuándo y el motivo.
     /// </summary>
     public async Task<Result<UserResponse>> CambiarEstadoAsync(int id, bool activo, int idUsuarioSolicitante, string? motivo = null)
@@ -93,9 +91,9 @@ public class UsuariosService(IUsuariosRepository usuariosRepository) : IUsuarios
                 activo ? "La cuenta ya estaba activa." : "La cuenta ya estaba desactivada.");
         }
 
-        if (!activo && usuario.Rol == General && await usuariosRepository.ContarOtrosGeneralesActivosAsync(id) == 0)
+        if (!activo && usuario.Rol == Roles.Administrador && await usuariosRepository.ContarOtrosAdministradoresActivosAsync(id) == 0)
         {
-            return Result<UserResponse>.Conflict("No se puede desactivar la última cuenta General activa.");
+            return Result<UserResponse>.Conflict("No se puede desactivar la última cuenta Administrador activa.");
         }
 
         usuario.Activo = activo;
@@ -136,9 +134,9 @@ public class UsuariosService(IUsuariosRepository usuariosRepository) : IUsuarios
                 return Result<UserResponse>.BadRequest("No puedes cambiar el rol de la cuenta con la que iniciaste sesión.");
             }
 
-            if (usuario.Rol == General && usuario.Activo && await usuariosRepository.ContarOtrosGeneralesActivosAsync(id) == 0)
+            if (usuario.Rol == Roles.Administrador && usuario.Activo && await usuariosRepository.ContarOtrosAdministradoresActivosAsync(id) == 0)
             {
-                return Result<UserResponse>.Conflict("No se puede quitar el rol General a la última cuenta General activa.");
+                return Result<UserResponse>.Conflict("No se puede quitar el rol Administrador a la última cuenta Administrador activa.");
             }
         }
 

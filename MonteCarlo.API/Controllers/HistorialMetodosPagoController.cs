@@ -8,7 +8,7 @@ namespace MonteCarlo.API.Controllers;
 /// <summary>Consulta de la auditoría de métodos de pago.</summary>
 [ApiController]
 [Route("api/historial-metodos-pago")]
-[Authorize(Roles = "General")]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialMetodosPagoController(
     IHistorialMetodoPagoService historialService) : ControllerBase
 {

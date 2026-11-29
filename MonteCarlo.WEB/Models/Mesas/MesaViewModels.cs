@@ -81,8 +81,8 @@ public class ReservaWalkInApiResponse
     public bool EsCombinacionDeMesas { get; set; }
 }
 
-/// <summary>Pasa el rol al canvas: oculta "Editar salon" y el boton "+" para el rol Regular (validado tambien en el servidor).</summary>
+/// <summary>Pasa el rol al canvas: oculta "Editar salon" y el boton "+" para el rol Operador (validado tambien en el servidor).</summary>
 public class MesasIndexViewModel
 {
-    public bool EsAdministradorGeneral { get; set; }
+    public bool EsAdministrador { get; set; }
 }

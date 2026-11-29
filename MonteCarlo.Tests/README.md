@@ -138,7 +138,7 @@ La interfaz (modal de edición, pestaña Historial, motivo en el diálogo de con
 | Esc. 2: sin cambios no hay historial | `Actualizar_sinCambios_noRegistraHistorial` |
 | Esc. 3: correo duplicado (409), sin guardar la cuenta ni el historial (misma transacción) | `Actualizar_correoDeOtraCuenta_devuelve409YNoGuardaNadaNiHistorial` |
 | Esc. 4: el propio rol no se cambia | `Actualizar_elPropioRol_devuelve400YNoCambiaNada` |
-| Esc. 5: la última General activa no pierde el rol ni se desactiva | `Actualizar_quitarElRolALaUltimaGeneralActiva_devuelve409`, `Desactivar_laUltimaGeneralActiva_devuelve409` (dejan una sola General activa en la base compartida y la restauran) |
+| Esc. 5: la último Administrador activa no pierde el rol ni se desactiva | `Actualizar_quitarElRolALaUltimaAdministradorActiva_devuelve409`, `Desactivar_laUltimaAdministradorActiva_devuelve409` (dejan un solo Administrador activa en la base compartida y la restauran) |
 | Esc. 6: desactivar y reactivar registran responsable y motivo; repetir el estado no registra | `CambiarEstado_desactivarYReactivar_registraResponsableYMotivo`, `CambiarEstado_cuentaQueYaEstabaEnEseEstado_noRegistraHistorial` |
 | Alta: cuenta e historial en el mismo guardado; duplicado no deja historial | `Crear_registraLaCuentaYQuienLaCreoEnElMismoGuardado`, `Crear_conUsuarioDuplicado_devuelve409YNoDejaHistorial` |
 

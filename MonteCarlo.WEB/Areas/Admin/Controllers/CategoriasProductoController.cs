@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using MonteCarlo.WEB.Models;
 using MonteCarlo.WEB.Models.Catalogo;
 using MonteCarlo.WEB.Services.Interfaces;
+using MonteCarlo.WEB.Models.Autenticacion;
 
 namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
@@ -12,7 +13,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// </summary>
 [Area("Admin")]
 [Route("admin/productos/categorias")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class CategoriasProductoController(ICatalogoApiService catalogoApiService) : Controller
 {
     [HttpGet("")]
