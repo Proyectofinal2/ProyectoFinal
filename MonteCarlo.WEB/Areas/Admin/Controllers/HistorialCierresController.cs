@@ -10,7 +10,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// Historial de cambios en cierres fijos y eventuales.
 [Area("Admin")]
 [Route("admin/historial-cierres")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialCierresController(IConfiguracionApiService configuracionApiService) : Controller
 {
     [HttpGet]

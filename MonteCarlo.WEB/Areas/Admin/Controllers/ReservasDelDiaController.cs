@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 using MonteCarlo.WEB.Models;
 using MonteCarlo.WEB.Models.Reservas;
 using MonteCarlo.WEB.Services.Interfaces;
+using MonteCarlo.WEB.Models.Autenticacion;
 
 namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 /// Reservas (por defecto, las de hoy; admite un rango de fechas) para planificar la operacion y preparar la atencion.
 [Area("Admin")]
 [Route("admin/reservas-del-dia")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class ReservasDelDiaController(IReservasApiService reservasApiService) : Controller
 {
     [HttpGet]

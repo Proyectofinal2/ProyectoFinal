@@ -14,7 +14,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 [Area("Admin")]
 [Route("admin/parametros")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class ParametrosController(IConfiguracionApiService configuracionApiService) : Controller
 {
     /// Escenario 1: muestra los parametros que existan en ese momento en la base de datos.

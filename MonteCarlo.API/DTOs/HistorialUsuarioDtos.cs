@@ -10,7 +10,7 @@ public class HistorialUsuarioResponse
     public int IdUsuario { get; set; }
     public string Usuario { get; set; } = null!;
 
-    /// <summary>Rol del administrador que hizo el cambio: General / Regular.</summary>
+    /// <summary>Rol del administrador que hizo el cambio: Administrador / Operador.</summary>
     public string RolUsuario { get; set; } = null!;
 
     public int IdUsuarioAfectado { get; set; }

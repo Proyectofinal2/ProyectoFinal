@@ -15,7 +15,7 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// </summary>
 [Area("Admin")]
 [Route("admin/ventas")]
-[Authorize(Roles = $"{Roles.General},{Roles.Regular}")]
+[Authorize(Roles = $"{Roles.Administrador},{Roles.Operador}")]
 public class VentasController(IVentasApiService ventasApiService) : Controller
 {
     /// <summary>Cuerpo de la cuenta: pedidos, total y controles de cobro segun lo que la API permita.</summary>

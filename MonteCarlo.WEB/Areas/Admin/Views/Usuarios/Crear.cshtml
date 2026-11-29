@@ -67,9 +67,9 @@
 
                         <div class="form-check mb-2 p-3 border rounded-3">
                             <input asp-for="Rol" class="form-check-input" type="radio"
-                                   id="rolRegular" value="@Roles.Regular" checked="@(Model.Rol == Roles.Regular)" />
-                            <label class="form-check-label d-block" for="rolRegular">
-                                <span class="fw-medium d-block">Administrador Regular</span>
+                                   id="rolOperador" value="@Roles.Operador" checked="@(Model.Rol == Roles.Operador)" />
+                            <label class="form-check-label d-block" for="rolOperador">
+                                <span class="fw-medium d-block">Operador</span>
                                 <span class="text-secondary small">
                                     Gestiona la operacion diaria: reservas, mesas y ventas.
                                     No puede crear ni administrar otras cuentas.
@@ -79,9 +79,9 @@
 
                         <div class="form-check p-3 border rounded-3">
                             <input asp-for="Rol" class="form-check-input" type="radio"
-                                   id="rolGeneral" value="@Roles.General" checked="@(Model.Rol == Roles.General)" />
-                            <label class="form-check-label d-block" for="rolGeneral">
-                                <span class="fw-medium d-block">Administrador General</span>
+                                   id="rolAdministrador" value="@Roles.Administrador" checked="@(Model.Rol == Roles.Administrador)" />
+                            <label class="form-check-label d-block" for="rolAdministrador">
+                                <span class="fw-medium d-block">Administrador</span>
                                 <span class="text-secondary small">
                                     Ademas de la operacion diaria, puede crear, desactivar
                                     y reactivar cuentas de administrador.

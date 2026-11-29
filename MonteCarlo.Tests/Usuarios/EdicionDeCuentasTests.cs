@@ -7,7 +7,7 @@ namespace MonteCarlo.Tests.Usuarios;
 
 /// <summary>
 /// HU-AUT-007: editar cuentas de administrador y auditar quién hizo cada cambio (alta, edición, habilitar y deshabilitar).
-/// Las reglas del último General activo y del propio rol protegen el acceso al sistema.
+/// Las reglas del último Administrador activo y del propio rol protegen el acceso al sistema.
 /// </summary>
 public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture)
 {
@@ -35,11 +35,11 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
         return await db.Usuarios.AsNoTracking().SingleAsync(u => u.IdUsuario == id);
     }
 
-    /// <summary>La base de pruebas es compartida: deja una sola cuenta General activa mientras corre la acción.</summary>
-    private async Task ConUnicoGeneralAsync(int idGeneral, Func<Task> accion)
+    /// <summary>La base de pruebas es compartida: deja una sola cuenta Administrador activa mientras corre la acción.</summary>
+    private async Task ConUnicoAdministradorAsync(int idAdministrador, Func<Task> accion)
     {
         await using var db = Mundo.NuevoContexto();
-        var otros = await db.Usuarios.Where(u => u.Rol == "General" && u.Activo && u.IdUsuario != idGeneral)
+        var otros = await db.Usuarios.Where(u => u.Rol == "Administrador" && u.Activo && u.IdUsuario != idAdministrador)
             .Select(u => u.IdUsuario).ToListAsync();
         await db.Usuarios.Where(u => otros.Contains(u.IdUsuario)).ExecuteUpdateAsync(s => s.SetProperty(u => u.Activo, false));
         try
@@ -57,19 +57,19 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     public async Task Actualizar_variosCampos_registraUnaFilaPorCampoConElResponsable()
     {
         var cuenta = Mundo.CrearUsuario();
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
 
         var r = await S.Usuarios.ActualizarAsync(cuenta.IdUsuario, Cambios(cuenta, c =>
         {
             c.NombreCompleto = "Nombre Nuevo";
-            c.Rol = "General";
+            c.Rol = "Administrador";
             c.CorreoPersonal = "personal@prueba.test";
         }), responsable.IdUsuario);
 
         Assert.True(r.Success, r.Message);
         var guardada = await GuardadoAsync(cuenta.IdUsuario);
         Assert.Equal("Nombre Nuevo", guardada.NombreCompleto);
-        Assert.Equal("General", guardada.Rol);
+        Assert.Equal("Administrador", guardada.Rol);
 
         var historial = await HistorialDeAsync(cuenta.IdUsuario);
         Assert.Equal(3, historial.Count);
@@ -79,8 +79,8 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
             Assert.Equal(responsable.IdUsuario, h.IdUsuario);
         });
         var rol = historial.Single(h => h.Campo == HistorialUsuarioCampos.Rol);
-        Assert.Equal("Regular", rol.ValorAnterior);
-        Assert.Equal("General", rol.ValorNuevo);
+        Assert.Equal("Operador", rol.ValorAnterior);
+        Assert.Equal("Administrador", rol.ValorNuevo);
         var correo = historial.Single(h => h.Campo == HistorialUsuarioCampos.CorreoPersonal);
         Assert.Null(correo.ValorAnterior);
         Assert.Equal("personal@prueba.test", correo.ValorNuevo);
@@ -91,7 +91,7 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     public async Task Actualizar_sinCambios_noRegistraHistorial()
     {
         var cuenta = Mundo.CrearUsuario();
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
 
         var r = await S.Usuarios.ActualizarAsync(cuenta.IdUsuario, Cambios(cuenta), responsable.IdUsuario);
 
@@ -105,7 +105,7 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     {
         var cuenta = Mundo.CrearUsuario();
         var otra = Mundo.CrearUsuario();
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
 
         var r = await S.Usuarios.ActualizarAsync(cuenta.IdUsuario, Cambios(cuenta, c =>
         {
@@ -125,41 +125,41 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     [Trait("HU", "AUT-007"), Trait("Escenario", "4")]
     public async Task Actualizar_elPropioRol_devuelve400YNoCambiaNada()
     {
-        var yo = Mundo.CrearUsuario("General");
+        var yo = Mundo.CrearUsuario("Administrador");
 
-        var r = await S.Usuarios.ActualizarAsync(yo.IdUsuario, Cambios(yo, c => c.Rol = "Regular"), yo.IdUsuario);
+        var r = await S.Usuarios.ActualizarAsync(yo.IdUsuario, Cambios(yo, c => c.Rol = "Operador"), yo.IdUsuario);
 
         Assert.Equal(400, r.StatusCode);
-        Assert.Equal("General", (await GuardadoAsync(yo.IdUsuario)).Rol);
+        Assert.Equal("Administrador", (await GuardadoAsync(yo.IdUsuario)).Rol);
         Assert.Empty(await HistorialDeAsync(yo.IdUsuario));
     }
 
     [SqlFact]
     [Trait("HU", "AUT-007"), Trait("Escenario", "5")]
-    public async Task Actualizar_quitarElRolALaUltimaGeneralActiva_devuelve409()
+    public async Task Actualizar_quitarElRolALaUltimaAdministradorActiva_devuelve409()
     {
-        var ultima = Mundo.CrearUsuario("General");
-        var responsable = Mundo.CrearUsuario("Regular");
+        var ultima = Mundo.CrearUsuario("Administrador");
+        var responsable = Mundo.CrearUsuario("Operador");
 
-        await ConUnicoGeneralAsync(ultima.IdUsuario, async () =>
+        await ConUnicoAdministradorAsync(ultima.IdUsuario, async () =>
         {
-            var r = await S.Usuarios.ActualizarAsync(ultima.IdUsuario, Cambios(ultima, c => c.Rol = "Regular"), responsable.IdUsuario);
+            var r = await S.Usuarios.ActualizarAsync(ultima.IdUsuario, Cambios(ultima, c => c.Rol = "Operador"), responsable.IdUsuario);
 
             Assert.Equal(409, r.StatusCode);
         });
 
-        Assert.Equal("General", (await GuardadoAsync(ultima.IdUsuario)).Rol);
+        Assert.Equal("Administrador", (await GuardadoAsync(ultima.IdUsuario)).Rol);
         Assert.Empty(await HistorialDeAsync(ultima.IdUsuario));
     }
 
     [SqlFact]
     [Trait("HU", "AUT-007"), Trait("Escenario", "5")]
-    public async Task Desactivar_laUltimaGeneralActiva_devuelve409()
+    public async Task Desactivar_laUltimaAdministradorActiva_devuelve409()
     {
-        var ultima = Mundo.CrearUsuario("General");
-        var responsable = Mundo.CrearUsuario("Regular");
+        var ultima = Mundo.CrearUsuario("Administrador");
+        var responsable = Mundo.CrearUsuario("Operador");
 
-        await ConUnicoGeneralAsync(ultima.IdUsuario, async () =>
+        await ConUnicoAdministradorAsync(ultima.IdUsuario, async () =>
         {
             var r = await S.Usuarios.CambiarEstadoAsync(ultima.IdUsuario, activo: false, responsable.IdUsuario);
 
@@ -175,7 +175,7 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     public async Task CambiarEstado_desactivarYReactivar_registraResponsableYMotivo()
     {
         var cuenta = Mundo.CrearUsuario();
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
 
         var baja = await S.Usuarios.CambiarEstadoAsync(cuenta.IdUsuario, activo: false, responsable.IdUsuario, "  Se fue de la empresa ");
         var alta = await S.Usuarios.CambiarEstadoAsync(cuenta.IdUsuario, activo: true, responsable.IdUsuario);
@@ -205,7 +205,7 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     public async Task CambiarEstado_cuentaQueYaEstabaEnEseEstado_noRegistraHistorial()
     {
         var inactiva = Mundo.CrearUsuario(activo: false);
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
 
         var r = await S.Usuarios.CambiarEstadoAsync(inactiva.IdUsuario, activo: false, responsable.IdUsuario);
 
@@ -217,13 +217,13 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     [Trait("HU", "AUT-007"), Trait("Escenario", "7")]
     public async Task Crear_registraLaCuentaYQuienLaCreoEnElMismoGuardado()
     {
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var n = Guid.NewGuid().ToString("N")[..8];
 
         var r = await S.Usuarios.CreateUserAsync(new CreateUserRequest
         {
             NombreCompleto = $"Alta {n}", NombreUsuario = $"alta.{n}", CorreoElectronico = $"alta{n}@prueba.test",
-            ContrasenaInicial = "Prueba123", Rol = "Regular"
+            ContrasenaInicial = "Prueba123", Rol = "Operador"
         }, responsable.IdUsuario);
 
         Assert.True(r.Success, r.Message);
@@ -238,13 +238,13 @@ public class EdicionDeCuentasTests(SqlServerFixture fixture) : PruebaSql(fixture
     public async Task Crear_conUsuarioDuplicado_devuelve409YNoDejaHistorial()
     {
         var existente = Mundo.CrearUsuario();
-        var responsable = Mundo.CrearUsuario("General");
+        var responsable = Mundo.CrearUsuario("Administrador");
         var n = Guid.NewGuid().ToString("N")[..8];
 
         var r = await S.Usuarios.CreateUserAsync(new CreateUserRequest
         {
             NombreCompleto = $"Alta {n}", NombreUsuario = existente.NombreUsuario, CorreoElectronico = $"alta{n}@prueba.test",
-            ContrasenaInicial = "Prueba123", Rol = "Regular"
+            ContrasenaInicial = "Prueba123", Rol = "Operador"
         }, responsable.IdUsuario);
 
         Assert.Equal(409, r.StatusCode);

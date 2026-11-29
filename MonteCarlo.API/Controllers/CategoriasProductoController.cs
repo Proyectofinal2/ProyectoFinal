@@ -11,7 +11,7 @@ namespace MonteCarlo.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/categorias-producto")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class CategoriasProductoController(ICategoriasProductoService categoriasService) : ControllerBase
 {
     /// <summary>Id de la cuenta autenticada (claim del token JWT).</summary>

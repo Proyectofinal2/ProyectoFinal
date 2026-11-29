@@ -125,13 +125,13 @@ else
                             <td class="text-break d-none d-md-table-cell">@cuenta.CorreoElectronico</td>
 
                             <td>
-                                @if (cuenta.EsAdministradorGeneral)
+                                @if (cuenta.EsAdministrador)
                                 {
-                                    <span class="mc-badge mc-badge--info"><i class="bi bi-shield-check" aria-hidden="true"></i> General</span>
+                                    <span class="mc-badge mc-badge--info"><i class="bi bi-shield-check" aria-hidden="true"></i> Administrador</span>
                                 }
                                 else
                                 {
-                                    <span class="mc-badge mc-badge--neutral"><i class="bi bi-person" aria-hidden="true"></i> Regular</span>
+                                    <span class="mc-badge mc-badge--neutral"><i class="bi bi-person" aria-hidden="true"></i> Operador</span>
                                 }
                             </td>
 

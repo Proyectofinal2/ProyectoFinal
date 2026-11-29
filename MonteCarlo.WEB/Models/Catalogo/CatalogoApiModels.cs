@@ -49,7 +49,7 @@ public class HistorialCatalogoApiResponse
     public DateTime Fecha { get; set; }
     public string Usuario { get; set; } = "";
 
-    /// <summary>General / Regular.</summary>
+    /// <summary>Administrador / Operador.</summary>
     public string RolUsuario { get; set; } = "";
 
     public string RolLegible => string.IsNullOrEmpty(RolUsuario) ? "" : $"Administrador {RolUsuario}";

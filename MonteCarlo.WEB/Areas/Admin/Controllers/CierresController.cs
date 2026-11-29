@@ -9,11 +9,11 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 
 /// HU-CFG-002 — Días fijos de cierre semanal.
-/// Solo el rol "General"; la API vuelve a validar el rol.
+/// Solo el rol "Administrador"; la API vuelve a validar el rol.
 
 [Area("Admin")]
 [Route("admin/cierres")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class CierresController(IConfiguracionApiService configuracionApiService) : Controller
 {
     [HttpGet]

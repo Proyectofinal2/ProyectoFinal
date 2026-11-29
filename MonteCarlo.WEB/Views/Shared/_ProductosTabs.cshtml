@@ -1,6 +1,6 @@
 @*
     Pestanas del catalogo (HU-CON-001): Productos, Categorias e Historial de cambios.
-    Cada pestana es su propia pagina. El historial solo lo ve el Administrador General
+    Cada pestana es su propia pagina. El historial solo lo ve el Administrador
     (la API y el controlador lo exigen tambien: ocultar el enlace es solo cortesia).
 
     Uso:
@@ -9,7 +9,7 @@
 *@
 @model string
 @{
-    var esGeneral = User.IsInRole("General");
+    var esAdministrador = User.IsInRole("Administrador");
 }
 
 <nav class="mc-tabs" aria-label="Secciones del catalogo de productos">
@@ -21,7 +21,7 @@
        asp-area="Admin" asp-controller="CategoriasProducto" asp-action="Index"
        aria-current="@(Model == "categorias" ? "page" : null)">Categorías</a>
 
-    @if (esGeneral)
+    @if (esAdministrador)
     {
         <a class="mc-tab @(Model == "historial" ? "is-active" : null)"
            asp-area="Admin" asp-controller="HistorialCatalogo" asp-action="Index"

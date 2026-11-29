@@ -8,11 +8,11 @@ namespace MonteCarlo.API.Controllers;
 
 /// <summary>
 /// Catalogo de productos (HU-CON-001): registrar, cambiar el precio, deshabilitar y eliminar (solo sin ventas).
-/// Lo gestiona cualquier administrador; el historial de cambios es solo del rol "General".
+/// Lo gestiona cualquier administrador; el historial de cambios es solo del rol "Administrador".
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "General,Regular")]
+[Authorize(Roles = Roles.AdministradorYOperador)]
 public class ProductosController(
     IProductosService productosService,
     IHistorialCatalogoService historialService) : ControllerBase
@@ -78,9 +78,9 @@ public class ProductosController(
     public async Task<IActionResult> Habilitar(int id, [FromQuery] bool habilitarCategoria = false) =>
         this.Responder(await productosService.HabilitarAsync(id, habilitarCategoria, IdUsuarioAutenticado));
 
-    /// <summary>Últimos cambios de un producto. Solo el rol "General".</summary>
+    /// <summary>Últimos cambios de un producto. Solo el rol "Administrador".</summary>
     [HttpGet("{id:int}/historial")]
-    [Authorize(Roles = "General")]
+    [Authorize(Roles = Roles.Administrador)]
     [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ObtenerHistorial(int id) =>

@@ -26,7 +26,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-MES-005/006: sugiere la mejor asignación de mesa para una reserva existente, sin aplicarla.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpGet("{id:int}/sugerencia-mesa")]
     public async Task<IActionResult> SugerirAsignacionPorReserva(int id)
     {
@@ -35,7 +35,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-MES-005/006: asigna o reasigna manualmente 1 o 2 mesas a una reserva.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpPost("{id:int}/asignar-mesa")]
     public async Task<IActionResult> AsignarMesa(int id, [FromBody] AsignarMesaRequest request)
     {
@@ -44,7 +44,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// Reservas del dia (hoy si no se indica fecha) o de un rango de fechas con <c>hasta</c>.
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpGet("del-dia")]
     public async Task<IActionResult> ObtenerDelDia([FromQuery] DateOnly? fecha, [FromQuery] DateOnly? hasta)
     {
@@ -53,7 +53,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-REP-001: catalogo real de estados para el filtro de reportes.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpGet("estados")]
     public async Task<IActionResult> ObtenerEstadosReporte()
     {
@@ -62,7 +62,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-REP-001: indicadores y distribucion de reservas por periodo.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpGet("reporte")]
     public async Task<IActionResult> ObtenerReporte(
         [FromQuery] DateOnly? fechaInicio,
@@ -74,7 +74,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// HU-OPE-005: busca reservas por nombre o teléfono del cliente
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpGet("buscar")]
     public async Task<IActionResult> Buscar([FromQuery] string termino)
     {
@@ -83,7 +83,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-OPE-003: registra la llegada del cliente.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpPost("{codigo}/atender")]
     public async Task<IActionResult> Atender(string codigo)
     {
@@ -92,7 +92,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-OPE-003: marca la reserva como No Show.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpPost("{codigo}/no-show")]
     public async Task<IActionResult> NoShow(string codigo)
     {
@@ -128,7 +128,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-OPE-004: sienta un cliente sin reserva previa en 1 o 2 mesas elegidas por el admin.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpPost("walkin")]
     public async Task<IActionResult> CrearWalkIn([FromBody] CrearReservaWalkInRequest request)
     {
@@ -137,7 +137,7 @@ public class ReservasController(IReservasService reservasService) : ControllerBa
     }
 
     /// <summary>HU-OPE-002: Cambia el estado de una reserva manualmente.</summary>
-    [Authorize(Roles = "General,Regular")]
+    [Authorize(Roles = Roles.AdministradorYOperador)]
     [HttpPost("{codigo}/cambiar-estado")]
     public async Task<IActionResult> CambiarEstado(string codigo, [FromQuery] string nuevoEstado)
     {

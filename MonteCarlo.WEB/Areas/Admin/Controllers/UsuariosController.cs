@@ -10,12 +10,12 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 /// <summary>
 /// HU-AUT-005 (crear cuentas), HU-AUT-006 (consultar, desactivar y reactivar) y
 /// HU-AUT-007 (editar cuentas; cada cambio queda en el historial con el administrador responsable).
-/// Solo el rol "General" puede acceder. Ocultar el enlace en el menú
+/// Solo el rol "Administrador" puede acceder. Ocultar el enlace en el menú
 /// no es suficiente: este atributo valida en el servidor.
 /// </summary>
 [Area("Admin")]
 [Route("admin/usuarios")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class UsuariosController(IUsuariosApiService usuariosApiService) : Controller
 {
     /// <summary>Id de la cuenta con la sesion activa (claim guardado en el login).</summary>
@@ -197,20 +197,20 @@ public class UsuariosController(IUsuariosApiService usuariosApiService) : Contro
     }
 
     /// <summary>
-    /// Marca si el rol no se puede cambiar: cuenta propia o unica cuenta General activa.
+    /// Marca si el rol no se puede cambiar: cuenta propia o unica cuenta Administrador activa.
     /// Es una ayuda visual; la API aplica las mismas reglas.
     /// </summary>
     private async Task<bool> MarcarRestriccionesAsync(EditarCuentaViewModel formulario, bool activa, string rolActual)
     {
         formulario.EsCuentaPropia = formulario.IdUsuario == IdUsuarioEnSesion;
 
-        if (rolActual == Roles.General && activa)
+        if (rolActual == Roles.Administrador && activa)
         {
             var (success, _, activas) = await usuariosApiService.ObtenerTodosAsync(null, FiltroEstadoCuenta.Activas);
             if (!success || activas is null)
                 return false;
 
-            formulario.EsUltimoGeneralActivo = activas.Count(c => c.Rol == Roles.General) <= 1;
+            formulario.EsUltimoAdministradorActivo = activas.Count(c => c.Rol == Roles.Administrador) <= 1;
         }
 
         return true;

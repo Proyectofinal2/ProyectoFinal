@@ -8,11 +8,11 @@ namespace MonteCarlo.WEB.Areas.Admin.Controllers;
 
 /// <summary>
 /// HU-AUT-007: historial de cambios de cuentas de administrador (quien creo, edito, habilito o deshabilito
-/// cada cuenta), paginado de 10 en 10. Solo el Administrador General; la API lo exige tambien.
+/// cada cuenta), paginado de 10 en 10. Solo el Administrador; la API lo exige tambien.
 /// </summary>
 [Area("Admin")]
 [Route("admin/usuarios/historial")]
-[Authorize(Roles = Roles.General)]
+[Authorize(Roles = Roles.Administrador)]
 public class HistorialUsuariosController(IUsuariosApiService usuariosApiService) : Controller
 {
     [HttpGet("")]

@@ -9,7 +9,7 @@
 *@
 @{
     var nombreCompleto = User.Identity?.Name ?? "Administrador";
-    var rol = User.IsInRole("General") ? "Administrador General" : "Administrador";
+    var rol = User.IsInRole("Administrador") ? "Administrador" : "Operador";
 
     // Iniciales para el avatar: primera letra del nombre y del
     // primer apellido, si existe.

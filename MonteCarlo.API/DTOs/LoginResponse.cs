@@ -18,7 +18,7 @@ public class LoginResponse
     /// <summary>Correo electrónico del usuario.</summary>
     public string CorreoElectronico { get; set; } = null!;
 
-    /// <summary>Rol del usuario ('General' o 'Regular').</summary>
+    /// <summary>Rol del usuario ('Administrador' u 'Operador').</summary>
     public string Rol { get; set; } = null!;
 
     /// <summary>Token JWT para autenticación en requests posteriores.</summary>
